@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cafe Tutorial Guide: Bootstrap pages (Wk18)</title><style>
+:root{--dark:#07272B;--teal:#028090;--sea:#00A896;--mint:#02C39A;--ink:#1A2E30;--light:#F3F8F7;--pale:#B3D9D6;--mute:#5B7B7F;--red:#B23A48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--light)}
+h1,h2,h3{font-family:Cambria,Georgia,serif;color:var(--dark);line-height:1.2}
+header.hero{background:var(--dark);color:#fff;padding:36px 20px 28px}
+header.hero .in,main,.bar .in{max-width:860px;margin:0 auto}
+header.hero h1{color:#fff;font-size:2.2rem;margin:0 0 6px}
+header.hero p{margin:4px 0;color:var(--pale)}
+header.hero .chips span{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 14px;margin:10px 8px 0 0;font-size:.9rem}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--pale);padding:8px 20px}
+.bar .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar nav a{color:var(--teal);text-decoration:none;font-weight:600;margin-right:12px;font-size:.92rem}
+.meter{flex:1;min-width:160px;height:10px;background:var(--pale);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sea);transition:width .3s}
+.count{font-size:.9rem;color:var(--mute);white-space:nowrap}
+main{padding:12px 20px 60px}
+section.step{background:#fff;border:1px solid var(--pale);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 8px rgba(7,39,43,.06)}
+section.step h2{margin:0 0 4px;font-size:1.5rem}
+.time{display:inline-block;background:var(--light);color:var(--teal);border:1px solid var(--pale);border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-right:10px;font-family:Calibri,Arial,sans-serif}
+.file{background:var(--teal);color:#fff;border-radius:8px 8px 0 0;padding:4px 14px;font-family:"Courier New",monospace;font-size:.85rem;margin-top:14px;display:block;width:fit-content}
+pre{background:var(--dark);color:var(--mint);padding:16px 18px;border-radius:0 8px 8px 8px;overflow-x:auto;font-family:"Courier New",monospace;font-size:.88rem;line-height:1.45;margin:0 0 14px}
+code.i{background:var(--light);color:var(--dark);border:1px solid var(--pale);border-radius:5px;padding:1px 6px;font-family:"Courier New",monospace;font-size:.88em}
+.see{background:#E8F6F3;border:1px solid var(--sea);border-radius:10px;padding:12px 16px;margin:16px 0}
+.see b{color:var(--teal)}
+.see label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:6px 0}
+.see input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.turn{background:var(--dark);color:#fff;border-radius:10px;padding:14px 18px;margin:16px 0}
+.turn h3{color:var(--mint);margin:0 0 6px;font-size:1.1rem}
+.turn code.i{background:#0e3d43;color:var(--mint);border-color:#14545b}
+details{margin:8px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--pale)}
+.turn details>div{background:#0e3d43;border-radius:8px;padding:10px 14px;margin-top:6px;color:#fff}
+.turn pre{margin:8px 0 0}
+.note{background:#fff7e6;border:1px solid #f0d28a;border-radius:10px;padding:10px 14px;margin:14px 0}
+.warn{background:#fdecee;border:1px solid var(--red);border-radius:10px;padding:10px 14px;margin:14px 0}
+.catch li{margin:8px 0}
+ul.tight li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--pale);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:20px}
+.det2 summary{color:var(--teal)}
+.det2>div{background:#fff;border:1px solid var(--pale);border-radius:8px;padding:10px 14px;margin-top:6px}
+@media (max-width:560px){body{font-size:16px}section.step{padding:16px}}
+
+a.doc{display:inline-block;background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:8px;padding:2px 10px;margin:3px 6px 3px 0;text-decoration:none;font-weight:600;font-size:.9rem}
+a.doc:hover{background:var(--teal);color:#fff}
+.links{margin:10px 0}.links b{color:var(--dark);margin-right:6px}
+.stop{background:var(--dark);color:#fff;border-radius:14px;padding:18px 24px;margin:22px 0;border-left:10px solid var(--mint)}
+.stop h2{color:var(--mint);margin:0 0 4px;font-size:1.6rem}
+.stop p{margin:4px 0;color:#fff}.stop ul{margin:6px 0 0;color:var(--pale)}
+.extra{display:inline-block;background:#fff7e6;color:#8a5a00;border:1px solid #f0d28a;border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin:0 0 10px 8px}
+table.map td:first-child{font-weight:700}
+.ph{background:#fff7e6;border:1px dashed #d9a441;border-radius:4px;padding:0 4px}
+</style></head><body>
+<header class="hero"><div class="in"><h1>Café tutorial guide: your first Bootstrap site</h1><p>Unit 5 NEA, Prototype, Wk18. Follow this beside your Codespace.</p>
+<div class="chips"><span>Step by step</span><span>Type the code yourself</span><span>Not assessed: practice for your prototype</span></div></div></header>
+<div class="bar"><div class="in"><nav><a href="#s1">1 Plan</a><a href="#s2">2 First page</a><a href="#s4">4 Container</a><a href="#s5">5 Navbar</a><a href="#s6">6 Cards</a><a href="#s7">7 Form</a><a href="#s8">8 Include</a><a href="#s11">11 Evidence</a><a href="#home">Homework</a><a href="#help">Fixes</a></nav><div class="meter"><i id="fill"></i></div><div class="count" id="count"></div></div></div>
+<main>
+<section class="step"><h2>How to use this guide</h2>
+<ul class="tight">
+<li>You are building a made-up café site, <b>Bean There</b>. Every student builds the same one. It is practice, and nothing here is handed in.</li>
+<li><b>Type the code yourself.</b> Typing is how you learn it. Reading and pasting is not.</li>
+<li>Work down the steps in order. Each ends with something you can <b>see</b> in the browser. Tick the box when you see it.</li>
+<li>When you reach a <b>STOP</b>, look up. Your teacher will explain, then you carry on.</li>
+<li>Stuck? Open the hints. Use the links to the Bootstrap docs and W3Schools. Then ask your teacher.</li>
+<li>Steps 1 to 8 are the core. Step 9 is extra. Step 11 (evidence) matters: you do it on your real prototype next.</li>
+<li>At the end you apply all this to <b>your own prototype</b>, in a different repo, from your own wireframes.</li></ul></section>
+<section class="step" id="s1"><h2><span class="num">1</span>Plan the three pages</h2><span class="time">2 min</span>
+<p>You will make a website for a made-up café called <b>Bean There</b>. It has three pages. Each page is one file in the <code class="i">public</code> folder.</p>
+<table><tr><th>Page</th><th>File</th></tr><tr><td>The menu</td><td><code class="i">menu.php</code></td></tr><tr><td>Sign in</td><td><code class="i">signin.php</code></td></tr><tr><td>One drink</td><td><code class="i">drink.php</code> (step 9)</td></tr></table>
+<p><b>Make a file:</b> in the Explorer panel on the left, right-click the <code class="i">public</code> folder, choose <b>New File</b>, and type the name.</p>
+<p><b>Open a page:</b> add the file name to your server address. For example, <code class="i">/menu.php</code>. If the server is not running, type <code class="i">bash start.sh</code> in the terminal and open port 8000 from the Ports tab.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your server is running and /check.php shows Yes on every row.</span></label></div></section><section class="step" id="s2"><h2><span class="num">2</span>Your first page</h2><span class="time">6 min</span>
+<p>Every web page has the same skeleton. Make <code class="i">public/menu.php</code> and <b>type</b> this. Typing it is how you learn it.</p>
+<span class="file">public/menu.php</span><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+
+  &lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>What each part does:</p>
+<table><tr><th>Line</th><th>What it does</th></tr><tr><td><code class="i">&lt;!DOCTYPE html&gt;</code></td><td>Tells the browser this is a modern web page.</td></tr><tr><td><code class="i">&lt;html lang=&quot;en&quot;&gt;</code></td><td>The whole page. The language is English.</td></tr><tr><td><code class="i">&lt;head&gt; ... &lt;/head&gt;</code></td><td>Information about the page. It is not shown on the page itself.</td></tr><tr><td><code class="i">&lt;meta charset=&quot;utf-8&quot;&gt;</code></td><td>Letters and symbols (like the pound sign) show correctly.</td></tr><tr><td><code class="i">&lt;meta name=&quot;viewport&quot; ...&gt;</code></td><td>Makes the page fit a phone screen instead of shrinking.</td></tr><tr><td><code class="i">&lt;title&gt;</code></td><td>The words in the browser tab.</td></tr><tr><td><code class="i">&lt;link href=&quot;assets/css/bootstrap.min.css&quot; ...&gt;</code></td><td>Loads Bootstrap's styles from <b>your own project</b>, not the internet.</td></tr><tr><td><code class="i">&lt;body&gt; ... &lt;/body&gt;</code></td><td>Everything you can see on the page.</td></tr><tr><td><code class="i">&lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;</code></td><td>Bootstrap's code for things that move, like the menu button. It goes at the end so the page loads first.</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A white page with the heading "Today's menu", and "Bean There" in the browser tab.</span></label></div>
+<div class="turn"><h3>Your turn: change the tab text</h3><p>Make the browser tab say <b>Bean There: Menu</b>. Save and refresh.</p><details><summary>Hint 1</summary><div>Which line controls the words in the tab?</div></details><details><summary>Hint 2</summary><div>It is the <code class="i">&lt;title&gt;</code> line, in the head.</div></details><details><summary>Hint 3</summary><div><code class="i">&lt;title&gt;Bean There: Menu&lt;/title&gt;</code></div></details></div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools: HTML tutorial</a></div></section><section class="step" id="s3"><h2><span class="num">3</span>Check Bootstrap is working</h2><span class="time">2 min</span>
+<p>Bootstrap gives you ready-made styles. You use them by adding <b>class names</b> to your tags. Try one. Type this line under your heading:</p>
+<span class="file">public/menu.php</span><pre>  &lt;button class=&quot;btn btn-primary&quot;&gt;Test&lt;/button&gt;</pre>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A blue button with rounded corners. If it is a plain grey button, Bootstrap is not loading.</span></label></div>
+<details class="det2"><summary>The button is grey</summary><div>The CSS link is wrong. Check the path is <code class="i">assets/css/bootstrap.min.css</code>, and that the file exists in <code class="i">public/assets/css/</code>.</div></details>
+<p>Now <b>delete the test button</b>.</p>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/components/buttons/" target="_blank" rel="noopener">Bootstrap: Buttons</a></div></section><div class="stop" id="stop1"><h2>STOP 1: eyes up</h2><p><b>The page skeleton and Bootstrap</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>Why the viewport line and the local CSS link matter</li><li>Why we never link Bootstrap from the internet (a CDN link)</li><li>What a class name does</li></ul></div><section class="step" id="s4"><h2><span class="num">4</span>Container and spacing</h2><span class="time">3 min</span>
+<p>Without a container, text touches the edge of the screen. Replace your <code class="i">&lt;h1&gt;</code> line with this:</p>
+<span class="file">public/menu.php</span><pre>  &lt;div class=&quot;container my-4&quot;&gt;
+    &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+    &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;/div&gt;</pre>
+<p><code class="i">container</code> centres your content and keeps it a tidy width. <code class="i">my-4</code> adds space above and below. The pattern is <code class="i">m</code> for margin, <code class="i">y</code> for up and down, and a size from 0 to 5.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your heading and text have space round them and no longer touch the edge.</span></label></div>
+<div class="turn"><h3>Your turn: change the spacing</h3><p>Change <code class="i">my-4</code> to <code class="i">my-5</code>, refresh, and see what happens. Then change it back.</p><details><summary>Hint 1</summary><div>It is a number from 0 to 5.</div></details><details><summary>Hint 2</summary><div>Bigger number means more space.</div></details></div>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container my-4&quot;&gt;
+    &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+    &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/containers/" target="_blank" rel="noopener">Bootstrap: Containers</a><a class="doc" href="https://getbootstrap.com/docs/5.3/utilities/spacing/" target="_blank" rel="noopener">Bootstrap: Spacing</a></div></section><section class="step" id="s5"><h2><span class="num">5</span>Add a navbar</h2><span class="time">6 min</span>
+<p>Nobody types a navbar from memory. Developers copy one from the Bootstrap docs and change it. You will do the same.</p>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/components/navbar/" target="_blank" rel="noopener">Bootstrap: Navbar</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_navbar.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 navbars</a></div>
+<ol class="tight">
+<li>Open the Bootstrap navbar page. Copy the <b>first</b> example.</li>
+<li>Paste it inside the <code class="i">&lt;body&gt;</code>, <b>above</b> your container.</li>
+<li>Change the brand name to <code class="i">Bean There</code> (and make it link to <code class="i">menu.php</code>).</li>
+<li>Change the links to two: <code class="i">Menu</code> (to <code class="i">menu.php</code>) and <code class="i">Sign in</code> (to <code class="i">signin.php</code>).</li>
+<li>Delete anything you do not need (a dropdown, a search box, a disabled link).</li>
+<li>Add a comment above it: <code class="i">&lt;!-- Navbar adapted from the Bootstrap docs: getbootstrap.com/docs/5.3/components/navbar/ --&gt;</code></li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A dark bar at the top with "Bean There" and your two links. Make the browser narrow: it should fold into a menu button, and the button should open it.</span></label></div>
+<p><code class="i">navbar-expand-md</code> means: show the full bar on a medium screen or wider, and fold into a button on a small one. The folding needs the script line at the bottom of your page.</p>
+<details class="det2"><summary>Docs example not working? Type this one instead</summary><div><pre>&lt;nav class=&quot;navbar navbar-expand-md navbar-dark bg-dark&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;menu.php&quot;&gt;Bean There&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot;
+            data-bs-target=&quot;#nav&quot; aria-controls=&quot;nav&quot; aria-expanded=&quot;false&quot;
+            aria-label=&quot;Toggle navigation&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;menu.php&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;signin.php&quot;&gt;Sign in&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>Put it inside the body, above your container.</div></details>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-md navbar-dark bg-dark&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;menu.php&quot;&gt;Bean There&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot;
+            data-bs-target=&quot;#nav&quot; aria-controls=&quot;nav&quot; aria-expanded=&quot;false&quot;
+            aria-label=&quot;Toggle navigation&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;menu.php&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;signin.php&quot;&gt;Sign in&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>The menu button does nothing</summary><div>The script line at the bottom is missing. It is in your skeleton from step 2.</div></details><details class="det2"><summary>The links give &quot;Not Found&quot;</summary><div>That is fine for signin.php: you make it in step 7.</div></details></section><section class="step" id="s6"><h2><span class="num">6</span>A row of drink cards</h2><span class="time">7 min</span>
+<p>Now the menu itself: one card for each drink. First type <b>one</b> card inside a <code class="i">row</code>, under your paragraph and inside your container:</p>
+<span class="file">public/menu.php</span><pre>  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Flat white&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Double shot, silky milk.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.20&lt;/p&gt;
+          &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</pre>
+<p>Then <b>copy the whole <code class="i">col-md-4</code> block twice</b> inside the same row. Change the text: <b>Mocha</b> (Espresso with chocolate, &pound;3.80) and <b>Chai latte</b> (Spiced tea with steamed milk, &pound;3.50).</p>
+<table><tr><th>Class</th><th>What it does</th></tr>
+<tr><td><code class="i">row</code></td><td>A row that holds columns</td></tr>
+<tr><td><code class="i">col-md-4</code></td><td>4 of 12 columns (a third) on a medium screen or wider. Full width on a phone.</td></tr>
+<tr><td><code class="i">card</code> and <code class="i">card-body</code></td><td>The box, and the padding inside it</td></tr>
+<tr><td><code class="i">mb-3</code></td><td>Space under each card</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Three cards across. Make your browser narrow: they stack into one column.</span></label></div>
+<div class="turn"><h3>Your turn: two across</h3><p>Make the cards show <b>two across</b> instead of three. Then change it back.</p><details><summary>Hint 1</summary><div>The number after <code class="i">col-md-</code> is how many of 12 columns each card takes.</div></details><details><summary>Hint 2</summary><div>A half of 12 is 6.</div></details><details><summary>Hint 3</summary><div><code class="i">col-md-6</code></div></details></div>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-md navbar-dark bg-dark&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;menu.php&quot;&gt;Bean There&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot;
+            data-bs-target=&quot;#nav&quot; aria-controls=&quot;nav&quot; aria-expanded=&quot;false&quot;
+            aria-label=&quot;Toggle navigation&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;menu.php&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;signin.php&quot;&gt;Sign in&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Flat white&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Double shot, silky milk.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.20&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Mocha&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Espresso with chocolate.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.80&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Chai latte&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Spiced tea with steamed milk.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.50&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener">Bootstrap: Grid</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/card/" target="_blank" rel="noopener">Bootstrap: Cards</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 grid</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_cards.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 cards</a></div></section><div class="stop" id="stop2"><h2>STOP 2: eyes up</h2><p><b>Rows, columns and cards</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>How the 12-column grid works</li><li>Squeeze the browser: three across become one</li><li>Where to look up class names (the docs and your cheat sheet)</li></ul></div><section class="step" id="s7"><h2><span class="num">7</span>A sign-in page</h2><span class="time">5 min</span>
+<p>Make a new file, <code class="i">public/signin.php</code>. It starts with the <b>same skeleton and navbar</b> as your menu page.</p>
+<ol class="tight"><li>Copy everything in <code class="i">menu.php</code> from the first line down to the end of <code class="i">&lt;/nav&gt;</code> into <code class="i">signin.php</code>.</li>
+<li>Then type the form, under the navbar:</li></ol>
+<span class="file">public/signin.php (under the navbar)</span><pre>&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;div class=&quot;row justify-content-center&quot;&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;h1&gt;Sign in&lt;/h1&gt;
+      &lt;form method=&quot;post&quot; action=&quot;signin.php&quot;&gt;
+        &lt;div class=&quot;mb-3&quot;&gt;
+          &lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;Email&lt;/label&gt;
+          &lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;mb-3&quot;&gt;
+          &lt;label for=&quot;password&quot; class=&quot;form-label&quot;&gt;Password&lt;/label&gt;
+          &lt;input type=&quot;password&quot; class=&quot;form-control&quot; id=&quot;password&quot; name=&quot;password&quot;&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Sign in&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<p>After the form, add the script and closing lines from the bottom of your menu page.</p>
+<p><b>Notice how much you copied.</b> You will fix that in step 8.</p>
+<table><tr><th>Part</th><th>What it does</th></tr>
+<tr><td><code class="i">form-label</code> / <code class="i">form-control</code> / <code class="i">btn</code></td><td>Bootstrap classes that style the label, the box and the button</td></tr>
+<tr><td><code class="i">for=</code> and <code class="i">id=</code></td><td>Link a label to its box. They must match.</td></tr>
+<tr><td><code class="i">name=</code></td><td>What PHP will use to read what the user typed (from Week 19)</td></tr>
+<tr><td><code class="i">method=&quot;post&quot;</code></td><td>Sends the form without showing it in the address bar</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A centred form with two boxes and a button, under the navbar. Clicking the button just reloads the page. That is fine for now.</span></label></div>
+<div class="turn"><h3>Your turn: a tick box</h3><p>Add a <b>Remember me</b> tick box between the password box and the button.</p><details><summary>Hint 1</summary><div>Look at the Bootstrap forms page for "checks".</div></details><details><summary>Hint 2</summary><div>You need a <code class="i">form-check</code> div, an input with <code class="i">form-check-input</code>, and a label with <code class="i">form-check-label</code>.</div></details><details><summary>Hint 3</summary><div><code class="i">&lt;div class=&quot;mb-3 form-check&quot;&gt;</code> then an input of <code class="i">type=&quot;checkbox&quot;</code> with class <code class="i">form-check-input</code>, then a label with class <code class="i">form-check-label</code>.</div></details></div>
+<details class="det2"><summary>Lost? Show the whole signin.php at this point</summary><div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-md navbar-dark bg-dark&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;menu.php&quot;&gt;Bean There&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot;
+            data-bs-target=&quot;#nav&quot; aria-controls=&quot;nav&quot; aria-expanded=&quot;false&quot;
+            aria-label=&quot;Toggle navigation&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;menu.php&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;signin.php&quot;&gt;Sign in&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;div class=&quot;row justify-content-center&quot;&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;h1&gt;Sign in&lt;/h1&gt;
+      &lt;form method=&quot;post&quot; action=&quot;signin.php&quot;&gt;
+        &lt;div class=&quot;mb-3&quot;&gt;
+          &lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;Email&lt;/label&gt;
+          &lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;mb-3&quot;&gt;
+          &lt;label for=&quot;password&quot; class=&quot;form-label&quot;&gt;Password&lt;/label&gt;
+          &lt;input type=&quot;password&quot; class=&quot;form-control&quot; id=&quot;password&quot; name=&quot;password&quot;&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Sign in&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/forms/overview/" target="_blank" rel="noopener">Bootstrap: Forms</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_forms.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 forms</a><a class="doc" href="https://www.w3schools.com/html/html_forms.asp" target="_blank" rel="noopener">W3Schools: HTML forms</a></div></section><section class="step" id="s8"><h2><span class="num">8</span>Share the header and footer with include</h2><span class="time">5 min</span>
+<p>Your navbar is now in two files. If you change it, you have to change both. Instead, put it in <b>one</b> file and <code class="i">include</code> it everywhere.</p>
+<ol class="tight">
+<li>Make a folder <code class="i">public/partials</code>.</li>
+<li>Make <code class="i">header.php</code> in it. <b>Cut</b> everything from <code class="i">&lt;!DOCTYPE html&gt;</code> to the end of <code class="i">&lt;/nav&gt;</code> out of <code class="i">menu.php</code> and paste it into <code class="i">header.php</code>.</li>
+<li>Make <code class="i">footer.php</code> in it. <b>Cut</b> the script line, <code class="i">&lt;/body&gt;</code> and <code class="i">&lt;/html&gt;</code> from the bottom of <code class="i">menu.php</code> and paste them in.</li>
+<li>In <code class="i">menu.php</code>, type an include line in each gap.</li>
+<li>Do the same in <code class="i">signin.php</code>.</li></ol>
+<span class="file">public/menu.php (the top and bottom lines)</span><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+  ...the rest of the page stays here...
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre>
+<p>The page must end in <code class="i">.php</code> for the include to run. This is the first PHP you have written.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Both pages look exactly the same as before.</span></label></div>
+<div class="turn"><h3>Your turn: prove it works</h3><p>In <code class="i">header.php</code>, change the brand name to <b>Bean There Cafe</b>. Refresh both <code class="i">menu.php</code> and <code class="i">signin.php</code>.</p><details><summary>Hint 1</summary><div>You only change one file.</div></details><details><summary>Hint 2</summary><div>Both pages should show the new name. Change it back if you like.</div></details></div>
+<details class="det2"><summary>Lost? Show the whole partials/header.php at this point</summary><div><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Bean There&lt;/title&gt;
+  &lt;link href=&quot;assets/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-md navbar-dark bg-dark&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;menu.php&quot;&gt;Bean There&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot;
+            data-bs-target=&quot;#nav&quot; aria-controls=&quot;nav&quot; aria-expanded=&quot;false&quot;
+            aria-label=&quot;Toggle navigation&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;menu.php&quot;&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;signin.php&quot;&gt;Sign in&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>Lost? Show the whole partials/footer.php at this point</summary><div><pre>&lt;script src=&quot;assets/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Flat white&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Double shot, silky milk.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.20&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Mocha&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Espresso with chocolate.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.80&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;Chai latte&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;Spiced tea with steamed milk.&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.50&lt;/p&gt;
+        &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre><small>Indentation does not matter to the browser, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>Nothing shows, or a warning about include</summary><div>Check the folder and file names (<code class="i">partials/header.php</code>) and that the page ends in <code class="i">.php</code>.</div></details><details class="det2"><summary>Two navbars appear</summary><div>You pasted the navbar into header.php but forgot to delete it from the page.</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/php/php_includes.asp" target="_blank" rel="noopener">W3Schools: PHP include</a><a class="doc" href="https://www.php.net/manual/en/function.include.php" target="_blank" rel="noopener">PHP manual: include</a></div></section><div class="stop" id="stop3"><h2>STOP 3: eyes up</h2><p><b>Sharing a header and footer with include</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>The same navbar on every page without copying it</li><li>Change one file, and every page changes</li><li>Your first PHP</li></ul></div><section class="step" id="s9"><h2><span class="num">9</span>A drink page</h2><span class="time">5 min</span><span class="extra">Extra: do this if you have time</span>
+<p>One page that shows a single drink. Because you now have partials, this page is short. Make <code class="i">public/drink.php</code>:</p>
+<span class="file">public/drink.php</span><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;div class=&quot;bg-secondary-subtle text-center py-5&quot;&gt;Picture goes here&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;h1&gt;Flat white&lt;/h1&gt;
+      &lt;p&gt;A double shot of espresso with silky steamed milk.&lt;/p&gt;
+      &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;3.20&lt;/p&gt;
+      &lt;a href=&quot;menu.php&quot; class=&quot;btn btn-secondary&quot;&gt;Back to menu&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Click View on any menu card: you land on the drink page, with the same navbar. A picture block on the left and the details on the right on a wide screen; stacked on a phone.</span></label></div>
+<div class="turn"><h3>Your turn: a badge</h3><p>Next to the price, show a small <b>Sold out</b> label.</p><details><summary>Hint 1</summary><div>Bootstrap calls these "badges". Search the Bootstrap docs for them.</div></details><details><summary>Hint 2</summary><div>It is a <code class="i">&lt;span&gt;</code> with the classes <code class="i">badge text-bg-secondary</code>.</div></details></div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener">Bootstrap: Grid</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/buttons/" target="_blank" rel="noopener">Bootstrap: Buttons</a></div></section><section class="step" id="s10"><h2><span class="num">10</span>Link everything and test at phone width</h2><span class="time">2 min</span>
+<ul class="tight">
+<li><label><input type="checkbox"> Every navbar link opens a real page.</label></li>
+<li><label><input type="checkbox"> Every View button opens the drink page (if you did step 9).</label></li>
+<li><label><input type="checkbox"> Every page has the same header and footer from <code class="i">partials/</code>.</label></li>
+<li><label><input type="checkbox"> Narrow the browser to phone width: nothing breaks and the menu button works.</label></li>
+<li><label><input type="checkbox"> Nothing links to the internet for Bootstrap.</label></li></ul>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>All five ticked.</span></label></div></section><section class="step" id="s11"><h2><span class="num">11</span>Screenshots and commit (practise the routine)</h2><span class="time">8 min</span>
+<p>You will do this for your own prototype from now on. Practise it here first. Nothing from the café is handed in.</p>
+<ol class="tight">
+<li>Take <b>two screenshots</b> of your menu page: one at normal width and one with the browser narrow. (On Windows, press <b>Win + Shift + S</b>.)</li>
+<li>Save them in <code class="i">evidence/screenshots/</code>. Put the date in the file name, for example <code class="i">2026-11-30_menu_wide.png</code> and <code class="i">2026-11-30_menu_narrow.png</code>.</li>
+<li>Add a row for each in <code class="i">evidence/evidence-log.md</code>.</li>
+<li>Write a <b>caption</b> that says what it proves. Not "the menu page". For example: <i>"Layout only. Shows three cards across on a wide screen."</i> and <i>"Layout only. Shows the cards stacked and the navbar folded at phone width."</i></li>
+<li><b>Commit.</b> Open Source Control (the branch icon on the left), type a message that says what you did, for example <i>"Built cafe menu, sign-in page and shared header and footer"</i>, and commit. A message like "update" is not enough.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Two screenshots saved, two rows in your log with captions, and a commit with today's date.</span></label></div></section><section class="step" id="s12"><h2><span class="num">12</span>Make your own prototype repo</h2><span class="time">4 min</span>
+<p>The café is done. Now make the repo for your <b>real prototype</b>. It is a different template.</p>
+<ol class="tight">
+<li>Open the prototype template: <span class="ph">[your teacher will give you the link]</span>.</li>
+<li>Click <b>Use this template</b>, then <b>Create a new repository</b>.</li>
+<li>Give it a name that includes your name, for example <code class="i">unit5-prototype-yourname</code>. Choose <b>Private</b>. Your teacher will tell you how to share it with them.</li>
+<li>Open it in a <b>new Codespace</b>, open the terminal and type <code class="i">bash start.sh</code>.</li>
+<li>Open <code class="i">/check.php</code>. Every row should say Yes.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your prototype repo is running in its own Codespace, and check.php says Yes on every row.</span></label></div>
+<div class="note"><b>Two Codespaces now.</b> Stop your café Codespace when you finish. Codespaces gives each account a limited number of free hours a month.</div>
+<div class="note"><b>Ran out of time?</b> Do this first when you start your homework.</div></section>
+<section class="step" id="home"><h2>Now your own prototype (homework)</h2><span class="time">60 to 75 min</span>
+<p>Everything you did in the café, you now do for <b>your own system</b>, in your <b>own prototype repo</b>, using <b>your own wireframes</b>. Use the challenge card for the full list. Do not reuse the café names or words.</p>
+<table class="map"><tr><th>In the café</th><th>In your prototype</th></tr>
+<tr><td>menu.php (cards)</td><td>Your home or list page, showing your own items</td></tr>
+<tr><td>drink.php</td><td>Your detail page for one item</td></tr>
+<tr><td>signin.php</td><td>Your sign-in page, and the form for your one chosen write</td></tr>
+<tr><td>Navbar and links</td><td>Your own navigation, with your own page names</td></tr>
+<tr><td>partials/header.php and footer.php</td><td>Your shared header and footer, included on every page</td></tr>
+<tr><td>Screenshots, log, commit</td><td>The same routine, with dated captions that say what each one proves</td></tr></table>
+<ol class="tight">
+<li><b>Do first:</b> if you did not make your prototype repo in the lesson, do step 12.</li>
+<li><b>Challenge card:</b> shared header and footer, then your three key screens, then links, then the rest of your tier's list.</li>
+<li><b>Workbook Part A:</b> finish Sections 1 and 2 if you have not.</li>
+<li><b>Evidence:</b> dated screenshots with captions in your prototype's evidence log, and a commit. This is your first real prototype evidence.</li></ol>
+<div class="note"><b>Your pages will not look like the café</b>, because your wireframes are different. Use the same Bootstrap pieces, with your own content, names and layout.</div>
+<h3>Your quick-reference cheat sheets</h3><p>Ask for the HTML and Bootstrap cheat sheet and the PHP and project cheat sheet. They list the common classes and have the links above.</p>
+</section><section class="step" id="help"><h2>Quick fixes</h2><details class="det2"><summary>The page has no styling at all</summary><div>The CSS link is wrong or the file is missing. Check <code class="i">public/assets/css/bootstrap.min.css</code> exists. Open the browser's console (F12) and look for a red error.</div></details><details class="det2"><summary>I can see PHP code on the page</summary><div>You opened the file instead of the server address. Use the address from the Ports tab.</div></details><details class="det2"><summary>Changes don&#x27;t appear</summary><div>Save the file, then refresh with Ctrl+F5.</div></details><details class="det2"><summary>The W3Schools Bootstrap page tells me to use a CDN link</summary><div>Do <b>not</b> copy the CDN lines. Your project uses the copy in <code class="i">assets</code>. Use W3Schools for class names and examples only.</div></details><details class="det2"><summary>My header is on the page twice</summary><div>The header is still in the page as well as in <code class="i">partials/header.php</code>. Delete it from the page.</div></details><details class="det2"><summary>I am behind</summary><div>Finish steps 1 to 8. Step 9 is extra. Do step 11 (evidence) if you can, and finish the rest at home.</div></details><h3>Reference sites</h3><p>You can use reference sites, but you must be able to explain every line. If you copy a snippet, add a comment crediting where it came from.</p></section>
+<footer>Unit 5 NEA | Prototype | Café tutorial guide (Wk18)</footer></main><script>
+(function(){
+ var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+ var key='cafeGuide1';var saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+ function upd(){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('count').textContent=n+' of '+boxes.length+' ticked';document.getElementById('fill').style.width=(100*n/boxes.length)+'%';}
+ boxes.forEach(function(b,i){if(saved[i])b.checked=true;b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}upd();});});
+ upd();
+})();
+</script></body></html>
