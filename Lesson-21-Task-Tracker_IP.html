@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 21 Task Tracker — Recursion and Writing About Code</title>
+<style>
+  :root{
+    --primary:#065A82;
+    --second:#1C7293;
+    --dark:#21295C;
+    --amber:#D9773A;
+    --light:#F3F7FA;
+    --text:#1B1B1B;
+    --muted:#5B6B75;
+    --green:#2C5F2D;
+    --greenbg:#E1F0EC;
+    --amberbg:#FBF0E7;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: Calibri, Arial, sans-serif;
+    background:var(--light);
+    color:var(--text);
+    padding:0 0 4rem;
+  }
+  header{
+    background:var(--dark);
+    color:var(--white);
+    padding:2rem 1.5rem 2.5rem;
+  }
+  header .eyebrow{
+    font-size:0.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#9FB8D9;
+    margin:0 0 0.4rem;
+  }
+  header h1{
+    margin:0 0 0.3rem;
+    font-size:1.9rem;
+  }
+  header p{
+    margin:0;
+    color:#CADCFC;
+    font-size:1rem;
+  }
+  .progress-wrap{
+    max-width:900px;
+    margin:-1.5rem auto 0;
+    padding:0 1.5rem;
+  }
+  .progress-card{
+    background:var(--white);
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    padding:1.1rem 1.4rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .progress-bar-track{
+    flex:1;
+    height:12px;
+    background:#E3EAEF;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .progress-bar-fill{
+    height:100%;
+    width:0%;
+    background:var(--second);
+    transition:width 0.3s ease;
+  }
+  .progress-label{
+    font-size:0.95rem;
+    font-weight:bold;
+    color:var(--dark);
+    white-space:nowrap;
+  }
+  main{
+    max-width:900px;
+    margin:2rem auto 0;
+    padding:0 1.5rem;
+  }
+  .recall-note{
+    background:#EAF3F0;
+    border:1px solid #BFE0D4;
+    border-radius:10px;
+    padding:0.8rem 1.1rem;
+    font-size:0.88rem;
+    color:#0B5B3C;
+    margin-bottom:1.6rem;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .recall-note .dot{
+    width:20px;
+    height:20px;
+    background:var(--second);
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:0.7rem;
+    flex-shrink:0;
+  }
+  .task-card{
+    background:var(--white);
+    border-radius:14px;
+    border:1px solid #D8E2E8;
+    margin-bottom:1.8rem;
+    overflow:hidden;
+    transition:border-color 0.3s ease;
+  }
+  .task-card.complete{
+    border-color:var(--second);
+  }
+  .task-head{
+    display:flex;
+    align-items:center;
+    gap:0.9rem;
+    padding:1.2rem 1.4rem;
+    border-bottom:1px solid #EEF2F5;
+  }
+  .task-badge{
+    background:var(--primary);
+    color:var(--white);
+    font-size:0.75rem;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:0.35rem 0.7rem;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .task-card.complete .task-badge{
+    background:var(--second);
+  }
+  .task-head h2{
+    margin:0;
+    font-size:1.3rem;
+    color:var(--dark);
+    flex:1;
+  }
+  .task-check-pill{
+    font-size:0.8rem;
+    color:var(--second);
+    font-weight:bold;
+    display:none;
+    white-space:nowrap;
+  }
+  .task-card.complete .task-check-pill{
+    display:inline;
+  }
+  .task-body{
+    padding:1.3rem 1.4rem 1.5rem;
+  }
+  .filename-note{
+    background:var(--light);
+    border-radius:8px;
+    padding:0.7rem 1rem;
+    font-family: "Courier New", monospace;
+    font-size:0.95rem;
+    color:var(--primary);
+    margin-bottom:1.1rem;
+    display:inline-block;
+  }
+  .scenario-note{
+    background:#FBF0E7;
+    border:1px solid var(--amber);
+    border-radius:10px;
+    padding:0.8rem 1.1rem;
+    font-size:0.88rem;
+    color:#8A4A1E;
+    margin-bottom:1.1rem;
+  }
+  .tip-note{
+    background:#EAF1F8;
+    border:1px solid #BCD3E8;
+    border-radius:10px;
+    padding:0.8rem 1.1rem;
+    font-size:0.88rem;
+    color:#1D4F73;
+    margin-bottom:1.1rem;
+  }
+  .steps{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .steps li{
+    display:flex;
+    align-items:flex-start;
+    gap:0.7rem;
+    padding:0.55rem 0;
+    border-bottom:1px dashed #EEF2F5;
+  }
+  .steps li:last-child{
+    border-bottom:none;
+  }
+  .steps input[type=checkbox]{
+    width:20px;
+    height:20px;
+    margin-top:0.1rem;
+    accent-color:var(--second);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .steps label{
+    font-size:1rem;
+    line-height:1.4;
+    cursor:pointer;
+  }
+  .steps li.checked label{
+    color:var(--muted);
+    text-decoration:line-through;
+  }
+  .code{
+    font-family:"Courier New", monospace;
+    background:var(--dark);
+    color:#CADCFC;
+    padding:0.15rem 0.4rem;
+    border-radius:4px;
+    font-size:0.92rem;
+  }
+  .extension-block{
+    margin-top:1.3rem;
+  }
+  .extension{
+    background:var(--amberbg);
+    border:1px solid var(--amber);
+    border-radius:10px;
+    padding:1rem 1.2rem;
+  }
+  .extension-head{
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    font-weight:bold;
+    color:#8A4A1E;
+    margin-bottom:0.6rem;
+    font-size:0.95rem;
+  }
+  .extension-head .dot{
+    width:22px;
+    height:22px;
+    background:var(--amber);
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:0.8rem;
+    flex-shrink:0;
+  }
+  .ext-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .ext-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:0.6rem;
+    padding:0.4rem 0;
+    font-size:0.92rem;
+    color:var(--text);
+  }
+  .ext-list li input[type=checkbox]{
+    width:18px;
+    height:18px;
+    margin-top:0.15rem;
+    accent-color:var(--amber);
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .ext-list li.checked{
+    color:var(--muted);
+    text-decoration:line-through;
+  }
+  .nested-tag{
+    display:inline-block;
+    background:var(--dark);
+    color:#CADCFC;
+    font-size:0.7rem;
+    font-weight:bold;
+    letter-spacing:0.5px;
+    padding:0.1rem 0.45rem;
+    border-radius:4px;
+    margin-left:0.3rem;
+    white-space:nowrap;
+  }
+  .still-going{
+    margin-top:0.9rem;
+    background:var(--dark);
+    border-radius:10px;
+    padding:1rem 1.2rem;
+  }
+  .still-going .extension-head{
+    color:#8FD9C4;
+  }
+  .still-going .extension-head .dot{
+    background:var(--second);
+  }
+  .still-going p{
+    margin:0;
+    font-size:0.9rem;
+    color:#CADCFC;
+    line-height:1.5;
+  }
+  footer{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 1.5rem;
+    text-align:center;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+
+  details{
+    border:1px solid #D8E2E8;
+    border-radius:8px;
+    margin:0.5rem 0;
+    padding:0.55rem 0.95rem;
+    background:var(--light);
+  }
+  details summary{
+    cursor:pointer;
+    font-weight:bold;
+    color:var(--primary);
+    font-size:0.92rem;
+  }
+  details[open] summary{ margin-bottom:0.5rem; }
+  details p{ margin:0; font-size:0.92rem; line-height:1.5; }
+  .codeblock{
+    font-family:"Courier New", monospace;
+    background:var(--dark);
+    color:#F4F8FA;
+    padding:0.8rem 1rem;
+    border-radius:8px;
+    font-size:0.86rem;
+    line-height:1.55;
+    white-space:pre;
+    overflow-x:auto;
+    margin:0.4rem 0 0;
+  }
+  .codelabel{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin:0 0 0.2rem;
+  }
+
+  table.exp{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+    margin:0.4rem 0 1.1rem;
+  }
+  table.exp th{
+    background:var(--primary);
+    color:#FFFFFF;
+    text-align:left;
+    padding:0.5rem 0.8rem;
+    font-size:0.85rem;
+  }
+  table.exp td{
+    border:1px solid #D8E2E8;
+    padding:0.5rem 0.8rem;
+    vertical-align:top;
+  }
+  table.exp td.fn{ font-family:"Courier New", monospace; color:var(--primary); }
+  table.exp td.res{ font-family:"Courier New", monospace; }
+
+  table.exp{ width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.4rem 0 1.1rem; }
+  table.exp th{ background:var(--primary); color:#fff; text-align:left; padding:0.5rem 0.8rem; font-size:0.85rem; }
+  table.exp td{ border:1px solid #D8E2E8; padding:0.5rem 0.8rem; vertical-align:top; }
+  table.exp td.fn{ font-family:"Courier New", monospace; color:var(--primary); }
+  table.exp td.res{ font-family:"Courier New", monospace; }
+
+  .tracebox{ background:var(--light); border:1px solid #D8E2E8; border-radius:12px; padding:1rem 1.1rem; margin:0.4rem 0 1.2rem; }
+  .tracebox h3{ margin:0 0 0.3rem; font-size:1rem; color:var(--dark); }
+  .tracebox .sub{ font-size:0.88rem; color:var(--muted); margin:0 0 0.7rem; line-height:1.45; }
+  table.trace{ width:100%; border-collapse:collapse; background:#fff; font-size:0.93rem; }
+  table.trace th{ background:var(--primary); color:#fff; text-align:left; padding:0.45rem 0.7rem; font-size:0.82rem; }
+  table.trace td{ border:1px solid #D8E2E8; padding:0.4rem 0.7rem; vertical-align:middle; }
+  table.trace td.mono{ font-family:"Courier New", monospace; }
+  table.trace select, table.trace input{
+    border:1px solid #C5D2DA; border-radius:6px; padding:0.3rem 0.5rem; font-size:0.92rem; width:100%; box-sizing:border-box; background:#fff;
+  }
+  table.trace tr.ok td{ background:#E4F3EB; }
+  table.trace tr.bad td{ background:#FDF0F0; }
+  table.trace .mark{ font-weight:bold; width:2.2rem; text-align:center; }
+  .tracebtns{ display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.7rem; align-items:center; }
+  .tracebtns button{
+    background:var(--second); color:#fff; border:none; border-radius:8px; padding:0.5rem 1.1rem; font-size:0.9rem; font-weight:bold; cursor:pointer;
+  }
+  .tracebtns button.secondary{ background:#fff; color:var(--text); border:1px solid #C5D2DA; }
+  .tracebtns button:hover{ filter:brightness(1.08); }
+  .tracemsg{ margin-top:0.7rem; font-size:0.92rem; line-height:1.5; display:none; padding:0.7rem 0.9rem; border-radius:8px; }
+  .tracemsg.show{ display:block; }
+  .tracemsg.good{ background:var(--greenbg); color:var(--green); }
+  .tracemsg.act{ background:var(--amberbg); color:#8A4A1E; border:1px solid var(--amber); }
+
+  table.gridtab{ border-collapse:separate; border-spacing:4px; margin:0.5rem 0 0.9rem; }
+  table.gridtab th{ font-size:0.78rem; color:var(--second); font-weight:bold; padding:0.1rem 0.3rem; text-align:center; }
+  table.gridtab th.rl{ text-align:right; padding-right:0.5rem; }
+  table.gridtab td{ background:var(--dark); color:#fff; font-family:"Courier New",monospace; font-weight:bold; text-align:center; padding:0.45rem 0.8rem; border-radius:6px; }
+  .optlist{ display:grid; gap:0.45rem; margin:0.5rem 0 0.2rem; }
+  .opt{
+    text-align:left; background:#fff; border:1px solid #D8E2E8; border-radius:10px; padding:0.6rem 0.85rem;
+    font-size:0.93rem; color:var(--text); cursor:pointer; font-family:inherit; line-height:1.4;
+  }
+  .opt code{ background:#E3EEF5; padding:0.05rem 0.35rem; border-radius:4px; }
+  .opt:hover{ border-color:var(--second); }
+  .opt.right{ background:var(--greenbg); border-color:var(--green); color:var(--green); font-weight:bold; }
+  .opt.wrong{ background:var(--amberbg); border-color:var(--amber); color:#8A4A1E; }
+  .opt[disabled]{ cursor:default; }
+  .diag-q{ font-size:0.95rem; font-weight:bold; margin:0.8rem 0 0.1rem; color:var(--dark); }
+  .tracemsg ul{ margin:0.35rem 0 0; padding-left:1.2rem; }
+  .tracemsg li{ margin:0.2rem 0; }
+  pre.snippet{
+    font-family:"Courier New", monospace;
+    background:var(--dark);
+    color:#F4F8FA;
+    padding:0.9rem 1.1rem;
+    border-radius:10px;
+    font-size:0.92rem;
+    line-height:1.6;
+    margin:0.6rem 0 0.8rem;
+    overflow-x:auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Access to HE · Applied Computing</p>
+  <h1>Lesson 21 task tracker</h1>
+  <p>Mini assignment, Task 2 — a recursive court cost, then a short write-up</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-card">
+    <span class="progress-label" id="progressLabel">0 / 7 steps</span>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<main>
+
+  <div class="recall-note">
+    <span class="dot">i</span>
+    <span><b>Three things to remember.</b> <b>1.</b> The <b>base case</b> stops the function and returns an answer <b>without</b> calling it again &mdash; here, <span class="code">first_hour</span>. <b>2.</b> The <b>recursive call</b> must get <b>smaller</b> (<span class="code">extra_hours - 1</span>) and you must <span class="code">return</span> it. <b>3.</b> The fixed step (<span class="code">+ 2</span>) is added as each call <b>returns</b> &mdash; on the way <b>back up</b>, not on the way down.</span>
+  </div>
+
+  <section class="task-card" id="task1">
+    <div class="task-head">
+      <span class="task-badge">Task 2</span>
+      <h2>Court hire: a recursive cost</h2>
+      <span class="task-check-pill">✓ Done</span>
+    </div>
+    <div class="task-body">
+      <div class="scenario-note"><b>The brief:</b> a leisure centre hires out a squash court. It costs <b>&pound;8 for the first hour</b>, and <b>each extra hour adds &pound;2</b>. Write a <b>recursive function</b> that takes the first-hour price and the number of extra hours, and <b>returns the total cost</b>. Test it. Assume sensible whole numbers &mdash; <b>no validation</b>.</div>
+
+      <div class="codelabel">Choose your entry point &mdash; the results are the same for everyone. Move up whenever you are ready.</div>
+      <div class="optlist" id="lv">
+        <button class="opt" data-k="1"><b>Level 1</b> &mdash; part-completed file</button>
+        <button class="opt" data-k="2"><b>Level 2</b> &mdash; names and comments</button>
+        <button class="opt" data-k="3"><b>Level 3</b> &mdash; the brief only</button>
+      </div>
+      <div class="tracemsg" id="lvMsg" role="status" aria-live="polite"></div>
+
+      <div class="tracebox" id="predictBox1">
+        <h3>Predict it: calling court_cost</h3>
+        <pre class="snippet">def court_cost(first_hour, extra_hours):
+    if extra_hours &lt;= 0:
+        return first_hour
+    return court_cost(first_hour, extra_hours - 1) + 2</pre>
+        <p class="sub">Here is the finished function. Type what each call gives, then press Check. Predict <b>before</b> you run anything.</p>
+        <table class="trace">
+          <tr><th>Question</th><th>Your answer</th><th class="mark"></th></tr>
+          <tr data-type="num" data-ans="8"><td class="mono">court_cost(8, 0)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="10"><td class="mono">court_cost(8, 1)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="14"><td class="mono">court_cost(8, 3)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="16"><td class="mono">court_cost(12, 2)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="8"><td class="mono">court_cost(8, -2)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="28"><td class="mono">court_cost(8, 10)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+        </table>
+        <div class="tracebtns">
+          <button onclick="checkPredict('predictBox1','predictMsg1',1)">Check my predictions</button>
+          <button class="secondary" onclick="resetPredict('predictBox1','predictMsg1')">Clear</button>
+        </div>
+        <div class="tracemsg" id="predictMsg1" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="tip-note" style="margin-top:1rem;"><b>Draw it first.</b> On paper, write the calls <b>down</b> for <span class="code">court_cost(8, 3)</span> &mdash; 3, 2, 1, 0 &mdash; then write what each one <b>returns</b> on the way back up. Then use the box below to check.</div>
+
+      <div class="tracebox" id="predictBox2">
+        <h3>Trace it: court_cost(8, 3)</h3>
+        <p class="sub">Follow <span class="code">court_cost(8, 3)</span>. Remember: each call waits for the one below it, then adds 2.</p>
+        <table class="trace">
+          <tr><th>Question</th><th>Your answer</th><th class="mark"></th></tr>
+          <tr data-type="num" data-ans="4"><td class="mono">How many calls does <span class="code">court_cost(8, 3)</span> make in total?</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="8"><td class="mono">The call with <span class="code">extra_hours</span> = 0 returns&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="10"><td class="mono">The call with <span class="code">extra_hours</span> = 1 returns&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="12"><td class="mono">The call with <span class="code">extra_hours</span> = 2 returns&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="14"><td class="mono">The first call (<span class="code">extra_hours</span> = 3) returns&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+        </table>
+        <div class="tracebtns">
+          <button onclick="checkPredict('predictBox2','predictMsg2',2)">Check my predictions</button>
+          <button class="secondary" onclick="resetPredict('predictBox2','predictMsg2')">Clear</button>
+        </div>
+        <div class="tracemsg" id="predictMsg2" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="codelabel">When you have finished, your function should give these results &mdash; write the <b>expected</b> result, the <b>actual</b> result, and <b>why</b> each test is there: normal, boundary or invalid. <i>Level 3: cover the last column and fill it in yourself first.</i></div>
+      <table class="exp">
+        <tr><th>Call</th><th>Returns</th><th>Why</th></tr>
+        <tr><td class="fn"><span class="code">court_cost(8, 3)</span></td><td class="res">14</td><td class="res">normal</td></tr>
+        <tr><td class="fn"><span class="code">court_cost(8, 1)</span></td><td class="res">10</td><td class="res">normal &mdash; one extra hour</td></tr>
+        <tr><td class="fn"><span class="code">court_cost(8, 0)</span></td><td class="res">8</td><td class="res">boundary &mdash; the base case straight away</td></tr>
+        <tr><td class="fn"><span class="code">court_cost(8, 10)</span></td><td class="res">28</td><td class="res">normal &mdash; a larger number</td></tr>
+        <tr><td class="fn"><span class="code">court_cost(12, 2)</span></td><td class="res">16</td><td class="res">normal &mdash; a different first hour</td></tr>
+        <tr><td class="fn"><span class="code">court_cost(8, -2)</span></td><td class="res">8</td><td class="res">invalid &mdash; negative hours; safe because of <span class="code">&lt;= 0</span></td></tr>
+      </table>
+      <details>
+        <summary>Stuck? Pointers &mdash; click only when you need them</summary>
+        <p><b>Start with the base case:</b> when there are no extra hours left, what is the cost? Just the first hour &mdash; so <span class="code">return first_hour</span>. Use <span class="code">&lt;= 0</span>, not <span class="code">== 0</span>.</p>
+        <p style="margin-top:0.5rem;"><b>Then the recursive case:</b> the cost with 3 extra hours is the cost with <b>2</b> extra hours, plus 2. Call <span class="code">court_cost</span> again with <span class="code">extra_hours - 1</span>, add 2, and <span class="code">return</span> the whole thing.</p>
+        <p style="margin-top:0.5rem;"><b>Check your function</b> with the table above before you go on.</p>
+      </details>
+
+      <div class="codelabel" style="margin-top:1.2rem;">Step 5: type the values in. Put <span class="code">input()</span> in the <b>main program</b>, not inside the function. Run it with these typed values:</div>
+      <pre class="snippet">first = int(input("First hour price: "))
+extra = int(input("Extra hours: "))
+print("Total:", court_cost(first, extra))</pre>
+      <table class="exp">
+        <tr><th>You type &mdash; first hour</th><th>You type &mdash; extra hours</th><th>It prints</th></tr>
+        <tr><td class="fn"><span class="code">8</span></td><td class="fn"><span class="code">3</span></td><td class="res">Total: 14</td></tr>
+        <tr><td class="fn"><span class="code">12</span></td><td class="fn"><span class="code">2</span></td><td class="res">Total: 16</td></tr>
+        <tr><td class="fn"><span class="code">8</span></td><td class="fn"><span class="code">0</span></td><td class="res">Total: 8</td></tr>
+      </table>
+
+      <div class="tracebox" id="predictBox3">
+        <h3>Predict it: what goes wrong? (think &mdash; don&rsquo;t run)</h3>
+        <p class="sub">Each row changes <b>one thing</b> in the finished function. Predict what happens. <b>Don&rsquo;t run the ones that never stop</b> &mdash; trace them on paper. They may hang the tab.</p>
+        <table class="trace">
+          <tr><th>Question</th><th>Your answer</th><th class="mark"></th></tr>
+          <tr data-type="text" data-ans="none"><td class="mono">The last line has <b>no <span class="code">return</span></b>. <span class="code">court_cost(8, 1)</span> gives&hellip;</td><td><input type="text" placeholder="a value, or an error?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="6"><td class="mono">The base case returns <b><span class="code">0</span></b> instead of <span class="code">first_hour</span>. <span class="code">court_cost(8, 3)</span> gives&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="re" data-ans="recursion|error|never|infinite|forever"><td class="mono">The call has <b>no <span class="code">- 1</span></b>: <span class="code">court_cost(first_hour, extra_hours)</span>. <span class="code">court_cost(8, 3)</span> gives&hellip;</td><td><input type="text" placeholder="what happens?"></td><td class="mark"></td></tr>
+          <tr data-type="num" data-ans="8"><td class="mono">The base case is <b><span class="code">== 0</span></b>. <span class="code">court_cost(8, 0)</span> gives&hellip;</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
+          <tr data-type="re" data-ans="recursion|error|never|infinite|forever"><td class="mono">The base case is <b><span class="code">== 0</span></b>. <span class="code">court_cost(8, -2)</span> gives&hellip;</td><td><input type="text" placeholder="what happens?"></td><td class="mark"></td></tr>
+        </table>
+        <div class="tracebtns">
+          <button onclick="checkPredict('predictBox3','predictMsg3',3)">Check my predictions</button>
+          <button class="secondary" onclick="resetPredict('predictBox3','predictMsg3')">Clear</button>
+        </div>
+        <div class="tracemsg" id="predictMsg3" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="tracebox" id="diagBox1">
+        <h3>Diagnose the bug &mdash; step 6</h3>
+        <p class="sub">This function runs without an error &mdash; but the answer is wrong. It is safe to <b>run</b>. Then answer these two questions.</p>
+        <pre class="snippet">def court_cost(first_hour, extra_hours):
+    if extra_hours &lt;= 0:
+        return 0
+    return court_cost(first_hour, extra_hours - 1) + 2
+
+print(court_cost(8, 3))</pre>
+        <p class="diag-q">1. What does it print?</p>
+        <div class="optlist" id="d1">
+          <button class="opt" data-k="a"><code>14</code></button>
+          <button class="opt" data-k="b"><code>6</code></button>
+          <button class="opt" data-k="c"><code>8</code></button>
+          <button class="opt" data-k="d">An error</button>
+        </div>
+        <div class="tracemsg" id="df1" role="status" aria-live="polite"></div>
+        <p class="diag-q">2. How do you fix it?</p>
+        <div class="optlist" id="d2">
+          <button class="opt" data-k="a">Make the base case return <code>first_hour</code></button>
+          <button class="opt" data-k="b">Change the <code>+ 2</code> to <code>+ 8</code></button>
+          <button class="opt" data-k="c">Change <code>&lt;= 0</code> to <code>== 0</code></button>
+          <button class="opt" data-k="d">Delete the base case</button>
+        </div>
+        <div class="tracemsg" id="df2" role="status" aria-live="polite"></div>
+      </div>
+
+      <ul class="steps" data-task="task1">
+        <li><input type="checkbox" id="t1-1"><label for="t1-1"><b>Choose your level</b> and open its file. Read the brief &mdash; then use the boxes above to <b>predict</b> and <b>trace</b> before you run anything</label></li>
+        <li><input type="checkbox" id="t1-2"><label for="t1-2"><b>Write <span class="code">court_cost(first_hour, extra_hours)</span>:</b> the <b>base case</b> first (<span class="code">&lt;= 0</span> returns <span class="code">first_hour</span>), then the <b>recursive call</b> with <span class="code">extra_hours - 1</span>, plus 2 &mdash; with a <span class="code">return</span></label></li>
+        <li><input type="checkbox" id="t1-3"><label for="t1-3"><b>Test it</b> with the table above &mdash; write the <b>expected</b> result, the <b>actual</b> result, and <b>why</b> each test is there</label></li>
+        <li><input type="checkbox" id="t1-4"><label for="t1-4"><b>Trace <span class="code">court_cost(8, 3)</span> on paper:</b> the calls going <b>down</b> (3, 2, 1, 0), the answers coming <b>back up</b> (8, 10, 12, 14) &mdash; then compare with the trace box</label></li>
+        <li><input type="checkbox" id="t1-5"><label for="t1-5"><b>Type the values in:</b> add the main program with <span class="code">input()</span> and run it with the three pairs of typed values</label></li>
+        <li><input type="checkbox" id="t1-6"><label for="t1-6"><b>Break it on paper:</b> predict the five changes in the box above, then do the diagnosis. Did you make any of these mistakes while writing your own function?</label></li>
+        <li><input type="checkbox" id="t1-7"><label for="t1-7"><b>Write about it:</b> take <b>one</b> screenshot showing your code and its output together, write your <b>Testing</b> and your <b>explanation</b> (base case, recursive call, how the value changes), then use the questions below to check your writing</label></li>
+      </ul>
+
+      <div class="extension-block">
+        <div class="extension">
+          <div class="extension-head"><span class="dot">✎</span> Check your writing &mdash; ask yourself</div>
+          <ul class="ext-list">
+            <li><input type="checkbox" id="w1"><label for="w1"><b>What did you test?</b> Is the function named, and the values given?</label></li>
+            <li><input type="checkbox" id="w2"><label for="w2"><b>What did you expect &mdash; and why?</b> Did you give the reason, not just the number?</label></li>
+            <li><input type="checkbox" id="w3"><label for="w3"><b>What happened?</b> Did you say whether it matched, and point to your figure?</label></li>
+            <li><input type="checkbox" id="w4"><label for="w4"><b>When does it stop? What does it call? What changes each time?</b> Is each one answered, with this function&rsquo;s actual values?</label></li>
+            <li><input type="checkbox" id="w5"><label for="w5"><b>Is every sentence earning its place?</b> Cut anything that doesn&rsquo;t tell the reader something &mdash; and anything that would describe <i>any</i> function.</label></li>
+            <li><input type="checkbox" id="w6"><label for="w6"><b>Is the screenshot readable?</b> Code and output together, cropped to what matters, fictional data only.</label></li>
+          </ul>
+        </div>
+      </div>
+      <details>
+        <summary>Stuck on the explanation? Three questions to answer &mdash; in your own words</summary>
+        <p><b>1. When does the function stop?</b> What is <span class="code">extra_hours</span> then, and what does it return?</p>
+        <p style="margin-top:0.5rem;"><b>2. What does it do otherwise?</b> What does it call, and with what values?</p>
+        <p style="margin-top:0.5rem;"><b>3. How does the value change?</b> Say what <span class="code">extra_hours</span> does on each call, and what happens to the total as the answers come back. Use the numbers from your own trace of <span class="code">court_cost(8, 3)</span>.</p>
+      </details>
+
+      <div class="extension-block">
+        <div class="extension">
+          <div class="extension-head"><span class="dot">★</span> Extensions — finished early? Try as many as you like</div>
+          <ul class="ext-list">
+            <li><input type="checkbox" id="t1-e1"><label for="t1-e1"><b>A third parameter.</b> <span class="code">court_cost(first_hour, extra_hours, step)</span> &mdash; the step is passed in. <span class="code">court_cost(8, 3, 2.5)</span> should give <span class="code">15.5</span>; <span class="code">court_cost(8, 0, 2.5)</span> gives <span class="code">8</span></label></li>
+            <li><input type="checkbox" id="t1-e2"><label for="t1-e2"><b>A loop version.</b> Write <span class="code">court_cost_loop</span> using <span class="code">for</span> or <span class="code">while</span>, and check both versions agree on <b>every</b> test. Which is simpler here? Why?</label></li>
+            <li><input type="checkbox" id="t1-e3"><label for="t1-e3"><b>A different shape.</b> Write a recursive <span class="code">hire_total(price_per_day, days)</span>: each day adds the same price. <span class="code">hire_total(4, 3)</span> should give <span class="code">12</span>; <span class="code">hire_total(4, 0)</span> gives <span class="code">0</span>. This time the base case returns <span class="code">0</span> &mdash; why is that right here, when it was wrong in <span class="code">court_cost</span>?</label></li>
+            <li><input type="checkbox" id="t1-e4"><label for="t1-e4"><b>Challenge:</b> change <span class="code">court_cost</span> so the extra hours add £2 each, but <b>never more than £6 altogether</b>. <span class="code">court_cost(8, 2)</span> gives <span class="code">12</span>; <span class="code">court_cost(8, 10)</span> gives <span class="code">14</span>. Decide what changes &mdash; the base case, the call, or the main program &mdash; and write your <b>own</b> tests, with reasons</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Lesson 21 · Imperative Programming · Access to HE Applied Computing
+</footer>
+
+<script>
+  const stepBoxes = Array.from(document.querySelectorAll('.steps input[type=checkbox]'));
+  const extBoxes = Array.from(document.querySelectorAll('.ext-list input[type=checkbox]'));
+  const progressFill = document.getElementById('progressFill');
+  const progressLabel = document.getElementById('progressLabel');
+
+  function updateProgress(){
+    const total = stepBoxes.length;
+    const checked = stepBoxes.filter(b => b.checked).length;
+    const pct = total ? Math.round((checked/total)*100) : 0;
+    progressFill.style.width = pct + '%';
+    progressLabel.textContent = checked + ' / ' + total + ' steps';
+
+    Array.from(document.querySelectorAll('.task-card')).forEach(card => {
+      const boxes = Array.from(card.querySelectorAll('.steps input[type=checkbox]'));
+      const allChecked = boxes.length > 0 && boxes.every(b => b.checked);
+      card.classList.toggle('complete', allChecked);
+    });
+  }
+
+  stepBoxes.forEach(box => {
+    box.addEventListener('change', () => {
+      const li = box.closest('li');
+      li.classList.toggle('checked', box.checked);
+      updateProgress();
+    });
+  });
+
+  extBoxes.forEach(box => {
+    box.addEventListener('change', () => {
+      const li = box.closest('li');
+      li.classList.toggle('checked', box.checked);
+    });
+  });
+
+  updateProgress();
+</script>
+<script>
+  /* ---------- Level selector ---------- */
+  const LEVELS = {
+    1: '<b>Level 1.</b> Open <b>lesson21_task2_L1_start.py</b>. The base case is given. Fill the gap in the recursive case, then run the tests. The first three tests are given.',
+    2: '<b>Level 2.</b> Open <b>lesson21_task2_L2_start.py</b>. It has the function name, its parameters, and a comment for each part: the base case, the recursive call, and the fixed step. Write the code from the comments.',
+    3: '<b>Level 3.</b> Open <b>lesson21_task2_L3_brief.md</b> (or use the brief on the slide). Design and write everything. <b>Choose your own tests</b> &mdash; at least one normal, one boundary and one invalid &mdash; and say why each is there.'
+  };
+  document.querySelectorAll('#lv .opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#lv .opt').forEach(b => b.classList.toggle('right', b === btn));
+      const m = document.getElementById('lvMsg');
+      m.className = 'tracemsg show good'; m.innerHTML = LEVELS[btn.dataset.k] + ' You can move up a level at any time.';
+    });
+  });
+
+  /* ---------- Predict boxes ---------- */
+  const words = v => String(v).toLowerCase().replace(/["'`]/g, '').replace(/\s+/g, ' ').trim();
+  const num = v => /^[\s0-9.\-]+$/.test(v) ? Number(v.replace(/[^0-9.\-]/g, '')) : NaN;
+  const HINTS = {
+    1: {
+      0: () => '<b>court_cost(8, 0)</b>: <code>extra_hours</code> is 0, so the base case runs at once and returns <code>first_hour</code>: <b>8</b>.',
+      1: () => '<b>court_cost(8, 1)</b>: one extra hour. The call <code>court_cost(8, 0)</code> returns 8, then this call adds 2: <b>10</b>.',
+      2: () => '<b>court_cost(8, 3)</b>: the calls go down to 0 and return 8; then 10, 12, 14 on the way back up: <b>14</b>.',
+      3: () => '<b>court_cost(12, 2)</b>: the first hour is now 12; two extra hours add 2 each: 12 + 2 + 2 = <b>16</b>.',
+      4: () => '<b>court_cost(8, -2)</b>: <code>-2 &lt;= 0</code> is true, so the base case runs straight away: <b>8</b>. That is why we use <code>&lt;=</code>.',
+      5: () => '<b>court_cost(8, 10)</b>: ten extra hours add 10 &times; 2 = 20 to the 8: <b>28</b>.'
+    },
+    2: {
+      0: () => '<b>Total calls:</b> the extra hours go 3, 2, 1, 0 &mdash; that is <b>four</b> calls. The base case is the fourth.',
+      1: () => '<b>extra_hours = 0:</b> this is the base case. It returns <code>first_hour</code> &mdash; <b>8</b> &mdash; and makes no further call.',
+      2: () => '<b>extra_hours = 1:</b> it gets 8 back from the base case and adds 2: <b>10</b>.',
+      3: () => '<b>extra_hours = 2:</b> it gets 10 back and adds 2: <b>12</b>.',
+      4: () => '<b>The first call (extra_hours = 3):</b> it gets 12 back and adds 2: <b>14</b>. That is the answer to <code>court_cost(8, 3)</code>.'
+    },
+    3: {
+      0: () => '<b>No <code>return</code> on the last line:</b> the sum is worked out and thrown away, so the function gives back <b>None</b>. (With 2 or more extra hours it is a <code>TypeError</code> instead: <code>None</code> plus 2.)',
+      1: () => '<b>Base case returns 0:</b> the first hour is lost. 0 + 2 + 2 + 2 = <b>6</b>, not 14.',
+      2: () => '<b>No <code>- 1</code>:</b> <code>extra_hours</code> never changes, so it never gets closer to the base case. The function never stops &mdash; a <b>RecursionError</b>.',
+      3: () => '<b>== 0 with court_cost(8, 0):</b> this still works. <code>extra_hours</code> is 0, the base case runs, and it returns <b>8</b>. <code>== 0</code> only fails for <i>negative</i> numbers.',
+      4: () => '<b>== 0 with court_cost(8, -2):</b> -2 becomes -3, -4, &hellip; and never equals 0. It never stops &mdash; a <b>RecursionError</b>. That is why we use <code>&lt;= 0</code>.'
+    }
+  };
+  const FINAL = {
+    1: '<b>All six correct.</b> The base case returns <code>first_hour</code>; each call above it adds 2; and <code>&lt;= 0</code> means zero <i>or</i> negative hours stop straight away.',
+    2: '<b>All five correct.</b> The calls go <b>down</b> (3, 2, 1, 0), and the answers come <b>back up</b> (8, 10, 12, 14). The <code>+ 2</code> happens as each call returns. That is the story your explanation has to tell.',
+    3: '<b>All five correct.</b> A missing <code>return</code> gives <code>None</code>; a base case that returns the wrong thing changes every answer; no <code>- 1</code> or a <code>== 0</code> with a negative number never stops. Now check your <b>own</b> function against each one.'
+  };
+  function checkPredict(boxId, msgId, which){
+    const rows = Array.from(document.querySelectorAll('#' + boxId + ' table.trace tr[data-type]'));
+    const NW = { 1: 'six', 2: 'five', 3: 'five' };
+    let ok = 0, blank = 0; const hints = [];
+    rows.forEach((r, i) => {
+      const v = r.querySelector('input').value.trim();
+      const mark = r.querySelector('.mark');
+      r.classList.remove('ok', 'bad');
+      if (!v) { blank++; mark.textContent = ''; return; }
+      const type = r.dataset.type, ans = r.dataset.ans;
+      let good;
+      if (type === 'num') good = num(v) === Number(ans);
+      else if (type === 're') good = new RegExp(ans, 'i').test(v);
+      else good = words(v) === ans;
+      r.classList.add(good ? 'ok' : 'bad');
+      mark.textContent = good ? '✓' : '✗';
+      if (good) ok++; else hints.push(HINTS[which][i](v));
+    });
+    const msg = document.getElementById(msgId);
+    msg.className = 'tracemsg show';
+    if (blank === rows.length) {
+      msg.classList.add('act');
+      msg.innerHTML = 'Type your predictions first — it’s the prediction that does the learning.';
+    } else if (ok === rows.length) {
+      msg.classList.add('good');
+      msg.innerHTML = FINAL[which];
+    } else {
+      msg.classList.add('act');
+      msg.innerHTML = '<b>' + ok + ' of ' + rows.length + ' correct' + (blank ? ' (' + blank + ' not filled in)' : '') + '.</b>' + (hints.length ? '<ul><li>' + hints.join('</li><li>') + '</li></ul>' : '');
+    }
+  }
+  function resetPredict(boxId, msgId){
+    document.querySelectorAll('#' + boxId + ' table.trace tr[data-type]').forEach(r => {
+      r.querySelector('input').value = ''; r.classList.remove('ok', 'bad'); r.querySelector('.mark').textContent = '';
+    });
+    const msg = document.getElementById(msgId); msg.className = 'tracemsg'; msg.innerHTML = '';
+  }
+
+  /* ---------- Diagnose the bug ---------- */
+  const DIAG = {
+    1: { right: 'b', fb: {
+      a: '<b>Not quite.</b> <code>14</code> is what the function <i>should</i> give. Run it: it prints something smaller.',
+      b: '<b>Yes — <code>6</code>.</b> The base case returns <code>0</code>, so the first hour is lost: 0 + 2 + 2 + 2 = 6. It runs without an error, which makes it harder to spot — the <b>test</b> is what catches it.',
+      c: '<b>Not quite.</b> 8 is the first-hour price. The base case here returns 0, and the 2s are added on top of it.',
+      d: '<b>No error.</b> The code is valid and stops properly — it just gives the wrong total.'
+    } },
+    2: { right: 'a', fb: {
+      a: '<b>Yes.</b> The base case should return <code>first_hour</code> — the first hour is always paid for, even with no extra hours. Then 8 + 2 + 2 + 2 = 14.',
+      b: '<b>That changes the wrong thing.</b> With 0 at the bottom, three 8s give 24 — not 14. The step is right; the <i>starting point</i> is wrong.',
+      c: '<b>That doesn’t fix the total.</b> <code>== 0</code> still stops at 0 and still returns 0. It would also stop negative hours from ending.',
+      d: '<b>Then nothing would stop the function.</b> It would never stop — a <code>RecursionError</code>.'
+    } }
+  };
+  [1, 2].forEach(n => {
+    const list = document.getElementById('d' + n);
+    list.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.k, spec = DIAG[n], out = document.getElementById('df' + n);
+        list.querySelectorAll('.opt').forEach(b => b.classList.remove('wrong'));
+        out.className = 'tracemsg show ' + (k === spec.right ? 'good' : 'act');
+        if (k === spec.right) {
+          list.querySelectorAll('.opt').forEach(b => { b.classList.toggle('right', b === btn); b.disabled = true; });
+          out.innerHTML = spec.fb[k];
+        } else {
+          btn.classList.add('wrong');
+          out.innerHTML = spec.fb[k] + ' Try another.';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
