@@ -485,13 +485,41 @@
 
       <div class="tracebox" id="predictBox1">
         <h3>Predict it: calling the functions</h3>
+        <p class="codelabel">The functions (read these first):</p>
+        <pre class="snippet">def take_away(a, b):
+    return a - b
+
+def count_items(rows):
+    return len(rows)
+
+def find_item(items, code):
+    for position in range(len(items)):
+        if items[position][0] == code:
+            return position
+    return -1
+
+def item_name(items, code):
+    position = find_item(items, code)
+    if position == -1:
+        return "Not found"
+    return items[position][1]
+
+def hire_cost(items, code, days):
+    position = find_item(items, code)
+    if position == -1:
+        return 0
+    return items[position][3] * days
+
+def add_item(items, item):
+    items.append(item)</pre>
+        <p class="codelabel">Column 3 of each row is the <b>price per day</b>. <span class="code">new_item</span> is a row you have already built with <span class="code">make_item</span>.</p>
         <table class="gridtab">
           <tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th><th>col 3</th></tr>
           <tr><th class="rl">row 0</th><td>R01</td><td>Tennis racket</td><td>6</td><td>2.50</td></tr>
           <tr><th class="rl">row 1</th><td>B02</td><td>Badminton set</td><td>4</td><td>3.00</td></tr>
           <tr><th class="rl">row 2</th><td>K03</td><td>Kayak</td><td>3</td><td>12.00</td></tr>
         </table>
-        <p class="sub">Here is the table, called <span class="code">hire</span>. Type what each call gives, then press Check. <span class="code">take_away</span> is from the starter. For the last one, say what is <b>printed</b>. Predict <b>before</b> you run anything.</p>
+        <p class="sub">Read the functions first, then look at the table, called <span class="code">hire</span>. Type what each call gives, then press Check. For the last one, say what is <b>printed</b>. Predict <b>before</b> you run anything.</p>
         <table class="trace">
           <tr><th>Expression</th><th>What does it give?</th><th class="mark"></th></tr>
           <tr data-type="num" data-ans="5"><td class="mono">take_away(8, 3)</td><td><input type="text" placeholder="?"></td><td class="mark"></td></tr>
