@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prototype Build Guide 1: from wireframes to pages (Wk18)</title><style>
+:root{--dark:#07272B;--teal:#028090;--sea:#00A896;--mint:#02C39A;--ink:#1A2E30;--light:#F3F8F7;--pale:#B3D9D6;--mute:#5B7B7F;--red:#B23A48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--light)}
+h1,h2,h3{font-family:Cambria,Georgia,serif;color:var(--dark);line-height:1.2}
+header.hero{background:var(--dark);color:#fff;padding:36px 20px 28px}
+header.hero .in,main,.bar .in{max-width:860px;margin:0 auto}
+header.hero h1{color:#fff;font-size:2.2rem;margin:0 0 6px}
+header.hero p{margin:4px 0;color:var(--pale)}
+header.hero .chips span{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 14px;margin:10px 8px 0 0;font-size:.9rem}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--pale);padding:8px 20px}
+.bar .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar nav a{color:var(--teal);text-decoration:none;font-weight:600;margin-right:12px;font-size:.92rem}
+.meter{flex:1;min-width:160px;height:10px;background:var(--pale);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sea);transition:width .3s}
+.count{font-size:.9rem;color:var(--mute);white-space:nowrap}
+main{padding:12px 20px 60px}
+section.step{background:#fff;border:1px solid var(--pale);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 8px rgba(7,39,43,.06)}
+section.step h2{margin:0 0 4px;font-size:1.5rem}
+.time{display:inline-block;background:var(--light);color:var(--teal);border:1px solid var(--pale);border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-right:10px;font-family:Calibri,Arial,sans-serif}
+.file{background:var(--teal);color:#fff;border-radius:8px 8px 0 0;padding:4px 14px;font-family:"Courier New",monospace;font-size:.85rem;margin-top:14px;display:block;width:fit-content}
+pre{background:var(--dark);color:var(--mint);padding:16px 18px;border-radius:0 8px 8px 8px;overflow-x:auto;font-family:"Courier New",monospace;font-size:.88rem;line-height:1.45;margin:0 0 14px}
+code.i{background:var(--light);color:var(--dark);border:1px solid var(--pale);border-radius:5px;padding:1px 6px;font-family:"Courier New",monospace;font-size:.88em}
+.see{background:#E8F6F3;border:1px solid var(--sea);border-radius:10px;padding:12px 16px;margin:16px 0}
+.see b{color:var(--teal)}
+.see label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:6px 0}
+.see input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.turn{background:var(--dark);color:#fff;border-radius:10px;padding:14px 18px;margin:16px 0}
+.turn h3{color:var(--mint);margin:0 0 6px;font-size:1.1rem}
+.turn code.i{background:#0e3d43;color:var(--mint);border-color:#14545b}
+details{margin:8px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--pale)}
+.turn details>div{background:#0e3d43;border-radius:8px;padding:10px 14px;margin-top:6px;color:#fff}
+.turn pre{margin:8px 0 0}
+.note{background:#fff7e6;border:1px solid #f0d28a;border-radius:10px;padding:10px 14px;margin:14px 0}
+.warn{background:#fdecee;border:1px solid var(--red);border-radius:10px;padding:10px 14px;margin:14px 0}
+.catch li{margin:8px 0}
+ul.tight li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--pale);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:20px}
+.det2 summary{color:var(--teal)}
+.det2>div{background:#fff;border:1px solid var(--pale);border-radius:8px;padding:10px 14px;margin-top:6px}
+@media (max-width:560px){body{font-size:16px}section.step{padding:16px}}
+
+a.doc{display:inline-block;background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:8px;padding:2px 10px;margin:3px 6px 3px 0;text-decoration:none;font-weight:600;font-size:.9rem}
+a.doc:hover{background:var(--teal);color:#fff}
+.links{margin:10px 0}.links b{color:var(--dark);margin-right:6px}
+.extra{display:inline-block;background:#fff7e6;color:#8a5a00;border:1px solid #f0d28a;border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin:0 0 10px 8px}
+table.map td:first-child{font-weight:700}
+.ph{background:#fff7e6;border:1px dashed #d9a441;border-radius:4px;padding:0 4px}
+</style></head><body>
+<header class="hero"><div class="in"><h1>Build Guide 1: from your wireframes to real pages</h1><p>Unit 5 NEA, Prototype. Homework after Wk18, ready for Wk19. Follow this beside your <b>prototype</b> Codespace.</p>
+<div class="chips"><span>Your system</span><span>Your wireframes</span><span>Your own code</span></div></div></header>
+<div class="bar"><div class="in"><nav><a href="#s1">1 Part A</a><a href="#s2">2 Repo</a><a href="#s3">3 Build list</a><a href="#s4">4 Header</a><a href="#s5">5 First page</a><a href="#s6">6 Detail</a><a href="#s7">7 Forms</a><a href="#s9">9 The rest</a><a href="#s11">11 Evidence</a><a href="#s12">12 Explain</a><a href="#help">Stuck?</a></nav><div class="meter"><i id="fill"></i></div><div class="count" id="count"></div></div></div>
+<main>
+<section class="step"><h2>How to use this guide</h2>
+<ul class="tight">
+<li>This guide is for <b>your own prototype</b>, in your prototype repo. The café tutorial taught you the pieces. Now you use them for your own system.</li>
+<li>This guide gives you the <b>method</b>, not the code. Your pages come from your wireframes, so they will not look like the café or like anyone else's. Use the café guide steps it points to as your model.</li>
+<li>Work down the steps in order. Each ends with something you can <b>see</b>. Tick the box when you see it.</li>
+<li><b>Time:</b> about 75 to 90 minutes in total. Step 1 (Workbook Part A) comes first, because it decides what you build. Steps 1 to 8 are the core. Step 9 is for when you have time. Do not skip step 11: leave 10 minutes for it.</li>
+<li>Write your own code. You can discuss ideas with classmates, but do not copy their pages. You will be asked to explain and change your code.</li></ul>
+<p>Keep these open beside you: <a href="#">the café tutorial guide</a> <span class="ph">[link]</span>, the challenge card <span class="ph">[link]</span>, and the cheat sheets <span class="ph">[link]</span>.</p></section>
+<section class="step" id="s1"><h2><span class="num">1</span>Finish Workbook Part A</h2><span class="time">20 min</span>
+<p>Do this <b>before</b> you build anything. Part A tells you <em>what</em> to build and <em>why</em>, and it is the first thing a moderator reads.</p>
+<ol class="tight">
+<li><b>A3 first.</b> Include areas of your system and leave some out. Every reason must be about <b>your</b> system. Use your Design: your requirements, data structure tables and wireframes.</li>
+<li><b>A2.</b> Use the four sentence starters to write 4 to 6 sentences.</li>
+<li><b>A4.</b> Plan your records (15 or more in your main table, 5 customers and 1 admin, 3 orders with lines) and name at least four edge cases.</li></ol>
+<div class="note"><b>Stuck on an area?</b> Ask: what are the three things a user of my system must be able to do? Each one is probably an area.</div>
+<div class="note"><b>Tier:</b> your teacher agreed your tier in the lesson. If you were not in the lesson, ask before you start. The tier is your minimum, and you can build more.</div>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A1 has your tier and your teacher's initials, and A3 has your included and left-out areas with reasons that are about your system.</span></label></div></section><section class="step" id="s2"><h2><span class="num">2</span>Check your prototype repo</h2><span class="time">5 min</span>
+<p>If you made your prototype repo at the end of the lesson, open its Codespace. If not, make it now: <b>Use this template</b>, then <b>Create a new repository</b>, name it with your name in it, choose <b>Private</b>, then open a Codespace. <span class="ph">[Prototype template link]</span></p>
+<ol class="tight"><li>In the terminal, type <code class="i">bash start.sh</code>.</li>
+<li>Open port 8000 from the Ports tab, and add <code class="i">/check.php</code> to the address. Every row should say Yes.</li></ol>
+<p>Look at the folders. You will work in these:</p>
+<table><tr><th>Folder or file</th><th>What goes in it</th></tr>
+<tr><td><code class="i">public/</code></td><td>Your pages (home, detail, sign-in...). Each page is one <code class="i">.php</code> file.</td></tr>
+<tr><td><code class="i">public/partials/</code></td><td>Your shared header and footer (you make this folder in step 4)</td></tr>
+<tr><td><code class="i">public/assets/</code></td><td>Bootstrap, already saved here. Leave it alone.</td></tr>
+<tr><td><code class="i">database/</code></td><td>Your database (Week 19)</td></tr>
+<tr><td><code class="i">evidence/</code></td><td>Your screenshots and evidence log</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your prototype is running and check.php says Yes on every row. This is <b>your prototype repo</b>, not your café repo.</span></label></div>
+<div class="note"><b>Remember:</b> the café repo is practice. Everything on this page happens in your prototype repo. Stop your café Codespace if it is still running.</div></section><section class="step" id="s3"><h2><span class="num">3</span>Turn your wireframes into a build list</h2><span class="time">8 min</span>
+<p>Open your Design wireframes beside your Codespace. For every screen, write down the <b>page name</b> you will give it (for example <code class="i">products.php</code> or <code class="i">rooms.php</code>). Use the screen list on the challenge card.</p>
+<p>Now mark up each wireframe with a pen or a comment. Look for three things:</p>
+<ul class="tight">
+<li><b>Shared parts.</b> The same top bar or bottom strip on every screen. That becomes your header and footer (step 4).</li>
+<li><b>Rows and columns.</b> Draw lines where the layout splits. A row of items, or an image next to text, is columns.</li>
+<li><b>Repeating items.</b> Anything that appears many times (a product, a room, a book) will be built as one block now, and repeated from the database in Week 19.</li></ul>
+<p>If a screen has no wireframe, sketch a quick one on paper. It takes two minutes and saves a lot of guessing.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Every screen in your tier has a page name, and your wireframes are marked with the shared parts, the rows and columns, and the repeating items.</span></label></div>
+<div class="turn"><h3>Check your list</h3><ul class="tight"><li>Which screens appear in both tiers (home or list, detail, sign-in, your one chosen write)?</li><li>Which screens are only in the Higher tier?</li><li>Which part of your wireframe appears on every screen?</li></ul></div></section><section class="step" id="s4"><h2><span class="num">4</span>Build your shared header and footer</h2><span class="time">10 min</span>
+<p>Do this <b>first</b>, before any page. Then every page you build later starts with your header already in place.</p>
+<ol class="tight">
+<li>Make <code class="i">public/partials</code> with <code class="i">header.php</code> and <code class="i">footer.php</code> inside.</li>
+<li>In <code class="i">header.php</code>: the HTML skeleton down to your navigation (the part from the top of the page to the end of the navbar). Use the café tutorial <b>step 2</b> for the skeleton and <b>step 5</b> for the navbar.</li>
+<li>Make the navbar yours: your system's name, and one link for each page in your build list. Pages that do not exist yet can link to a page name, and you build them later.</li>
+<li>In <code class="i">footer.php</code>: the Bootstrap script line and the closing tags, plus whatever your footer shows (for example the system name and the year). Use the café tutorial <b>step 8</b>.</li>
+<li>Make your first page, <code class="i">public/index.php</code> (or your own home page name). It starts with the header include, has a heading, and ends with the footer include. Use the café tutorial <b>step 8</b> for the include lines.</li></ol>
+<div class="note"><b>Credit what you copy.</b> If you take a navbar from the Bootstrap docs, add a comment above it saying where it came from. You must be able to explain every line.</div>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your home page shows your own navbar and footer, and a heading. Open the page at phone width: your navbar folds into a button that works.</span></label></div>
+<div class="turn"><h3>Prove it works</h3><ul class="tight"><li>Change the name of your system in <code class="i">header.php</code> only. Refresh a second page (once you have one). Is the name changed on both?</li><li>Can you explain, in one sentence, what the include line does?</li></ul></div>
+<details class="det2"><summary>Two navbars appear</summary><div>The navbar is in the header and also still in the page. Delete it from the page.</div></details><details class="det2"><summary>Nothing shows, or a warning about include</summary><div>Check the folder and file names, and that the page ends in .php. The include path is relative to the page.</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/components/navbar/" target="_blank" rel="noopener">Bootstrap: Navbar</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_navbar.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 navbars</a><a class="doc" href="https://www.w3schools.com/php/php_includes.asp" target="_blank" rel="noopener">W3Schools: PHP include</a><a class="doc" href="https://www.php.net/manual/en/function.include.php" target="_blank" rel="noopener">PHP manual: include</a></div></section><section class="step" id="s5"><h2><span class="num">5</span>Build your first page: home or list</h2><span class="time">15 min</span>
+<p>This is the page most students find hardest, so go one box at a time. Open the wireframe of your home or list page.</p>
+<p><b>Method:</b> for every part of the wireframe, ask "which Bootstrap piece is this?" Use this table:</p>
+<table class="map"><tr><th>On your wireframe</th><th>Bootstrap piece</th><th>Look it up</th></tr>
+<tr><td>Everything sits in a middle column with space around it</td><td><code class="i">container</code> and spacing like <code class="i">my-4</code></td><td>Containers, Spacing</td></tr>
+<tr><td>Items side by side</td><td><code class="i">row</code> and <code class="i">col-md-4</code> (or another number out of 12)</td><td>Grid</td></tr>
+<tr><td>Each item is a box with a title, text and a button</td><td><code class="i">card</code>, <code class="i">card-body</code>, <code class="i">btn</code></td><td>Cards, Buttons</td></tr>
+<tr><td>A list of data in rows and columns</td><td><code class="i">table</code> (with <code class="i">table-striped</code> if you want stripes)</td><td>Tables</td></tr>
+<tr><td>A box to type in, and a button</td><td><code class="i">form-control</code>, <code class="i">btn</code></td><td>Forms</td></tr>
+<tr><td>A message to the user</td><td><code class="i">alert</code></td><td>Alerts</td></tr></table>
+<ol class="tight">
+<li>Under your header include, add a <code class="i">container</code> and your page heading.</li>
+<li>Build <b>one</b> item block (one card, for example) with made-up placeholder text from your data plan in Part A.</li>
+<li>Check it. Then copy the block to make the full row.</li>
+<li>Narrow the browser to phone width. Does your layout match the wireframe's mobile idea? Change the <code class="i">col-</code> numbers if it does not.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your page matches your wireframe at a wide width, uses your own words and made-up data, and stacks sensibly at phone width.</span></label></div>
+<div class="turn"><h3>Check yourself</h3><ul class="tight"><li>Which Bootstrap class controls how many items go across?</li><li>What happens if you change it?</li><li>Which part of this page will come from the database in Week 19?</li></ul><details><summary>Hint 1</summary><div>It is the number after the col-.</div></details><details><summary>Hint 2</summary><div>Changing it changes the layout, so test it.</div></details><details><summary>Hint 3</summary><div>The repeated block: one block now, many from the database later.</div></details></div>
+<details class="det2"><summary>My items are not side by side</summary><div>They must be inside a <code class="i">row</code>, and each one in a <code class="i">col-</code>. A card on its own will not sit beside another.</div></details><details class="det2"><summary>It looks the same as everyone else&#x27;s</summary><div>Check your wireframe. Your layout, your words and your colours should be yours. A different layout is fine if it still meets the same purpose.</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/containers/" target="_blank" rel="noopener">Bootstrap: Containers</a><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener">Bootstrap: Grid</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/card/" target="_blank" rel="noopener">Bootstrap: Cards</a><a class="doc" href="https://getbootstrap.com/docs/5.3/content/tables/" target="_blank" rel="noopener">Bootstrap: Tables</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 grid</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_cards.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 cards</a></div></section><section class="step" id="s6"><h2><span class="num">6</span>Build your detail page</h2><span class="time">10 min</span>
+<p>One page about <b>one</b> item. Use the café tutorial <b>step 9</b> as a model for the layout idea, but use your own wireframe, items and words.</p>
+<ol class="tight"><li>Make your detail page. It starts with your header include and ends with your footer include.</li>
+<li>Look at your wireframe. Is it an image next to details? Two columns. Details stacked? One column.</li>
+<li>Add placeholder text: a name, a description, a price or other fields from your data structure table.</li>
+<li>Link to it from a button or link on your home or list page.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Click the button on your home or list page and you land on your detail page, with the same header and footer.</span></label></div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener">Bootstrap: Grid</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/buttons/" target="_blank" rel="noopener">Bootstrap: Buttons</a></div></section><section class="step" id="s7"><h2><span class="num">7</span>Build your sign-in page and your one chosen write form</h2><span class="time">10 min</span>
+<p>These are your two forms. Use the café tutorial <b>step 7</b> as a model for the Bootstrap form pieces, but use your own fields.</p>
+<ul class="tight">
+<li><b>Sign-in page:</b> an email or username box, a password box, and a button.</li>
+<li><b>Your one chosen write form</b> (from A1): the form for the process you will save to the database. For example register, add a booking, or add an item. The boxes must match the fields in your data structure tables.</li></ul>
+<p><b>Why the names matter:</b> each box has a <code class="i">name=</code> attribute. In Week 19, PHP uses that name to read what the user typed and save it. Give each box a name that matches a field in your data structure table. Your forms will not save anything yet.</p>
+<table><tr><th>Form piece</th><th>Class or attribute</th></tr>
+<tr><td>Label and box</td><td><code class="i">form-label</code>, <code class="i">form-control</code></td></tr>
+<tr><td>Link a label to its box</td><td><code class="i">for=</code> on the label and <code class="i">id=</code> on the box (they must match)</td></tr>
+<tr><td>Send the form</td><td><code class="i">method=&quot;post&quot;</code> and a <code class="i">submit</code> button</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Both forms open from your navigation, use your own fields, and look tidy at phone width. Clicking the button only reloads the page.</span></label></div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/forms/overview/" target="_blank" rel="noopener">Bootstrap: Forms</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_forms.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 forms</a><a class="doc" href="https://www.w3schools.com/html/html_forms.asp" target="_blank" rel="noopener">W3Schools: HTML forms</a></div></section><section class="step" id="s8"><h2><span class="num">8</span>Link everything together</h2><span class="time">5 min</span>
+<ul class="tight">
+<li><label><input type="checkbox"> Every navbar link opens a page that exists.</label></li>
+<li><label><input type="checkbox"> Every button on your list page goes to the right page.</label></li>
+<li><label><input type="checkbox"> Your sign-in page and write form can be reached from the navigation.</label></li>
+<li><label><input type="checkbox"> Every page starts with your header include and ends with your footer include.</label></li>
+<li><label><input type="checkbox"> You use relative links only (like <code class="i">products.php</code>). Nothing starts with C:\ or /home/.</label></li></ul>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>All five ticked.</span></label></div></section><section class="step" id="s9"><h2><span class="num">9</span>The rest of your tier&#x27;s list</h2><span class="time">20 min and more</span><span class="extra">Extra: do this if you have time</span>
+<p>Now repeat the same cycle for every other screen on your list: <b>pick a screen, mark the wireframe, build one box, check it, narrow the browser, commit</b>.</p>
+<p><b>Higher tier</b> adds these screens. Each is a layout only for now. Week 19 and Week 20 make them work.</p>
+<table class="map"><tr><th>Screen</th><th>What to build now (layout only)</th><th>Look it up</th></tr>
+<tr><td>Register</td><td>A form like your sign-in, with the fields from your user table</td><td>Forms</td></tr>
+<tr><td>Search form and results</td><td>A text box and a button, then a place for results: a row of cards or a table of placeholder rows</td><td>Forms, Cards, Tables</td></tr>
+<tr><td>Basket</td><td>A table of placeholder lines (item, quantity, price), a total, and a button to place the order</td><td>Tables, Buttons</td></tr>
+<tr><td>Order confirmation</td><td>A message and a summary of one placeholder order</td><td>Alerts, Cards</td></tr>
+<tr><td>One admin page</td><td>A heading and a table of placeholder rows with action buttons</td><td>Tables, Buttons</td></tr>
+<tr><td>Access-denied message</td><td>A clear message for a user who is not allowed in</td><td>Alerts</td></tr></table>
+<p><b>Smaller tier:</b> build your chosen write form, then pick one stretch idea from the challenge card.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Every screen on your tier's list is built as a layout, in your own words, and reachable from your navigation.</span></label></div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/content/tables/" target="_blank" rel="noopener">Bootstrap: Tables</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/alerts/" target="_blank" rel="noopener">Bootstrap: Alerts</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/card/" target="_blank" rel="noopener">Bootstrap: Cards</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_tables.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 tables</a><a class="doc" href="https://www.w3schools.com/bootstrap5/bootstrap_alerts.php" target="_blank" rel="noopener">W3Schools: Bootstrap 5 alerts</a></div></section><section class="step" id="s10"><h2><span class="num">10</span>Test and tidy</h2><span class="time">5 min</span>
+<ul class="tight">
+<li><label><input type="checkbox"> Every page works at phone width and wide width.</label></li>
+<li><label><input type="checkbox"> Bootstrap is loaded from <b>your project</b> (the assets folder), not from the internet.</label></li>
+<li><label><input type="checkbox"> Any snippet you copied has a comment saying where it came from, and you can explain every line.</label></li>
+<li><label><input type="checkbox"> All names and details are made up. No real people, emails or addresses.</label></li>
+<li><label><input type="checkbox"> Nothing says "café", "Bean There" or any other word from the practice project.</label></li></ul>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>All five ticked.</span></label></div></section><section class="step" id="s11"><h2><span class="num">11</span>Screenshots, captions and commit</h2><span class="time">10 min</span>
+<p>This is your first real Prototype evidence. A moderator will see it.</p>
+<ol class="tight">
+<li>Take a screenshot of <b>every screen you built</b>. (On Windows, press <b>Win + Shift + S</b>.) Also take one at phone width for your list page.</li>
+<li>Save them in <code class="i">evidence/screenshots/</code>. Put the date in each file name, for example <code class="i">2026-12-07_home.png</code>.</li>
+<li>Add one row per screenshot to <code class="i">evidence/evidence-log.md</code>: date, screen and caption.</li>
+<li>Write each caption using this stem: <b>This screenshot proves that ______, because it shows ______.</b> Start it with "Layout only:" because the pages do not show real data yet.</li>
+<li><b>Commit</b> with a message that says what you did.</li></ol>
+<table><tr><th>Weak</th><th>Strong</th></tr>
+<tr><td>Home page</td><td>Layout only: the list page shows my items three across on a wide screen and one across at phone width.</td></tr>
+<tr><td>update</td><td>Built home page, detail page and shared header and footer from my wireframes</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A dated screenshot for every screen, a log row with a caption for each, and a commit with today's date and a message that says what you built.</span></label></div></section><section class="step" id="s12"><h2><span class="num">12</span>Get ready to explain your code</h2><span class="time">5 min</span>
+<p>At the start of Week 19 you will show your teacher <b>one page</b> and explain it. Choose it now, and bring the page and its wireframe.</p>
+<p>Be ready to answer these about your page. Write one line for each.</p>
+<ul class="tight"><li>What does my <code class="i">include</code> line do, and why do I use it?</li>
+<li>Which Bootstrap classes put my items side by side, and what would change if I edited them?</li>
+<li>Where did I get this code from, and how did I change it for my system?</li>
+<li>One thing I would improve about this page.</li></ul>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>You have chosen your page and written one line for each question.</span></label></div></section><section class="step" id="help"><h2>Stuck? Try these in order</h2><details class="det2"><summary>1. Check your café guide</summary><div>Open the café tutorial guide at the matching step. Read its "You should now see" line and its hints. Check the cheat sheet for the class you need.</div></details><details class="det2"><summary>2. Look at your wireframe</summary><div>What goes where? Build one box at a time.</div></details><details class="det2"><summary>3. Ask a classmate what they tried</summary><div>Describe the problem. Do not copy their code.</div></details><details class="det2"><summary>4. Look it up</summary><div>Bootstrap docs (getbootstrap.com/docs/5.3), W3Schools (w3schools.com) for HTML and CSS basics, and the PHP manual (php.net/manual).</div></details><details class="det2"><summary>5. Ask your teacher</summary><div>Say what you have tried.</div></details><details class="det2"><summary>The page has no styling at all</summary><div>The CSS link is wrong or the file is missing. Check <code class="i">public/assets/css/bootstrap.min.css</code> exists. Open the browser console (F12) and look for a red error.</div></details><details class="det2"><summary>The W3Schools page tells me to use a CDN link</summary><div>Do <b>not</b> copy the CDN lines. Your project uses the copy in <code class="i">assets</code>. Use W3Schools for class names and examples only.</div></details><details class="det2"><summary>I can see PHP code on the page</summary><div>You opened the file instead of the server address. Use the address from the Ports tab.</div></details><details class="det2"><summary>Changes don&#x27;t appear</summary><div>Save the file, then refresh with Ctrl+F5.</div></details><details class="det2"><summary>I am running out of time</summary><div>Do steps 1 to 8 first. Then do step 11 (evidence) before you stop, even if some screens are unfinished. Finish the rest next time.</div></details><h3>Reference sites</h3><p>You can use reference sites, but you must be able to explain every line. If you copy a snippet, add a comment crediting where it came from.</p></section>
+<footer>Unit 5 NEA | Prototype | Build Guide 1 (Wk18)</footer></main><script>
+(function(){
+ var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+ var key='buildGuide1';var saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+ function upd(){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('count').textContent=n+' of '+boxes.length+' ticked';document.getElementById('fill').style.width=(100*n/boxes.length)+'%';}
+ boxes.forEach(function(b,i){if(saved[i])b.checked=true;b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}upd();});});
+ upd();
+})();
+</script></body></html>
