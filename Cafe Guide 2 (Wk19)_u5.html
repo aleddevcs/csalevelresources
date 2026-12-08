@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cafe Guide 2: PHP and your first database (Wk19)</title><style>
+:root{--dark:#07272B;--teal:#028090;--sea:#00A896;--mint:#02C39A;--ink:#1A2E30;--light:#F3F8F7;--pale:#B3D9D6;--mute:#5B7B7F;--red:#B23A48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--light)}
+h1,h2,h3{font-family:Cambria,Georgia,serif;color:var(--dark);line-height:1.2}
+header.hero{background:var(--dark);color:#fff;padding:36px 20px 28px}
+header.hero .in,main,.bar .in{max-width:860px;margin:0 auto}
+header.hero h1{color:#fff;font-size:2.2rem;margin:0 0 6px}
+header.hero p{margin:4px 0;color:var(--pale)}
+header.hero .chips span{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 14px;margin:10px 8px 0 0;font-size:.9rem}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--pale);padding:8px 20px}
+.bar .in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar nav a{color:var(--teal);text-decoration:none;font-weight:600;margin-right:12px;font-size:.92rem}
+.meter{flex:1;min-width:160px;height:10px;background:var(--pale);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sea);transition:width .3s}
+.count{font-size:.9rem;color:var(--mute);white-space:nowrap}
+main{padding:12px 20px 60px}
+section.step{background:#fff;border:1px solid var(--pale);border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 8px rgba(7,39,43,.06)}
+section.step h2{margin:0 0 4px;font-size:1.5rem}
+.time{display:inline-block;background:var(--light);color:var(--teal);border:1px solid var(--pale);border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-right:10px;font-family:Calibri,Arial,sans-serif}
+.file{background:var(--teal);color:#fff;border-radius:8px 8px 0 0;padding:4px 14px;font-family:"Courier New",monospace;font-size:.85rem;margin-top:14px;display:block;width:fit-content}
+pre{background:var(--dark);color:var(--mint);padding:16px 18px;border-radius:0 8px 8px 8px;overflow-x:auto;font-family:"Courier New",monospace;font-size:.88rem;line-height:1.45;margin:0 0 14px}
+code.i{background:var(--light);color:var(--dark);border:1px solid var(--pale);border-radius:5px;padding:1px 6px;font-family:"Courier New",monospace;font-size:.88em}
+.see{background:#E8F6F3;border:1px solid var(--sea);border-radius:10px;padding:12px 16px;margin:16px 0}
+.see b{color:var(--teal)}
+.see label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:6px 0}
+.see input{margin-top:6px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.turn{background:var(--dark);color:#fff;border-radius:10px;padding:14px 18px;margin:16px 0}
+.turn h3{color:var(--mint);margin:0 0 6px;font-size:1.1rem}
+.turn code.i{background:#0e3d43;color:var(--mint);border-color:#14545b}
+details{margin:8px 0}
+details summary{cursor:pointer;font-weight:700;color:var(--pale)}
+.turn details>div{background:#0e3d43;border-radius:8px;padding:10px 14px;margin-top:6px;color:#fff}
+.turn pre{margin:8px 0 0}
+.note{background:#fff7e6;border:1px solid #f0d28a;border-radius:10px;padding:10px 14px;margin:14px 0}
+.warn{background:#fdecee;border:1px solid var(--red);border-radius:10px;padding:10px 14px;margin:14px 0}
+.catch li{margin:8px 0}
+ul.tight li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid var(--pale);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:20px}
+.det2 summary{color:var(--teal)}
+.det2>div{background:#fff;border:1px solid var(--pale);border-radius:8px;padding:10px 14px;margin-top:6px}
+@media (max-width:560px){body{font-size:16px}section.step{padding:16px}}
+
+a.doc{display:inline-block;background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:8px;padding:2px 10px;margin:3px 6px 3px 0;text-decoration:none;font-weight:600;font-size:.9rem}
+a.doc:hover{background:var(--teal);color:#fff}
+.links{margin:10px 0}.links b{color:var(--dark);margin-right:6px}
+.stop{background:var(--dark);color:#fff;border-radius:14px;padding:18px 24px;margin:22px 0;border-left:10px solid var(--mint)}
+.stop h2{color:var(--mint);margin:0 0 4px;font-size:1.6rem}
+.stop p{margin:4px 0;color:#fff}.stop ul{margin:6px 0 0;color:var(--pale)}
+.extra{display:inline-block;background:#fff7e6;color:#8a5a00;border:1px solid #f0d28a;border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700;margin:0 0 10px 8px}
+table.map td:first-child{font-weight:700}
+.ph{background:#fff7e6;border:1px dashed #d9a441;border-radius:4px;padding:0 4px}
+pre{white-space:pre-wrap;word-break:break-word}
+.nope{background:#fdeceb;border:1px solid #e9a7a3;border-radius:10px;padding:10px 16px;margin:12px 0}
+.nope pre{background:#fff;border:1px solid #e9a7a3}
+</style></head><body>
+<header class="hero"><div class="in"><h1>Café guide 2: PHP and your first database</h1><p>Unit 5 NEA, Prototype, Wk19. Follow this beside your café Codespace.</p>
+<div class="chips"><span>Step by step</span><span>Type the code yourself</span><span>Not assessed: practice for your prototype</span></div></div></header>
+<div class="bar"><div class="in"><nav><a href="#s0">0 Start</a><a href="#s1">1 PHP</a><a href="#s2">2 Database</a><a href="#s3">3 Read rows</a><a href="#s4">4 Editor</a><a href="#s5">5 Detail</a><a href="#s7">7 Evidence</a><a href="#s8">8 Your DB</a><a href="#home">Homework</a><a href="#help">Stuck?</a></nav><div class="meter"><i id="fill"></i></div><div class="count" id="count"></div></div></div>
+<main>
+<section class="step"><h2>How to use this guide</h2>
+<ul class="tight">
+<li>This is the <b>café</b> again: it is practice, and nothing here is handed in. Every student builds the same one. Your own prototype comes at step 8 and in your homework.</li>
+<li><b>Type the code yourself.</b> Typing is how you learn it. Reading and pasting is not.</li>
+<li>Work down the steps in order. Each ends with something you can <b>see</b>. Tick the box when you see it.</li>
+<li>When you reach a <b>STOP</b>, look up. Your teacher will explain, then you carry on.</li>
+<li>Stuck? Open the hints. Use the links to the PHP manual and W3Schools. Then ask your teacher.</li>
+<li>Steps 1 to 4 are the core. Step 5 is core for the Higher tier. Step 6 is extra. Step 7 (evidence) matters: you do it on your real prototype next.</li>
+<li>Your teacher will also stop at your desk to ask you about <b>your own code</b>. Be ready to show a page and explain it.</li></ul></section>
+<section class="step" id="s0"><h2><span class="num">0</span>Before you start</h2><span class="time">3 min</span>
+<p>Open your café Codespace (or your Plan B setup). Start the server: <code class="i">bash start.sh</code> in the terminal, then open the address from the Ports tab.</p>
+<p>Check that these files are in your repo. If a file is missing, see <a href="#help">Quick fixes</a>.</p>
+<table><tr><th>File</th><th>What it is for</th></tr>
+<tr><td><code class="i">src/db.php</code></td><td>The one place your pages get a database connection</td></tr>
+<tr><td><code class="i">public/db-view.php</code></td><td>Look at your database (read-only)</td></tr>
+<tr><td><code class="i">public/db-edit.php</code></td><td>Add, change and delete rows by hand</td></tr>
+<tr><td><code class="i">public/setup.php</code></td><td>Builds the database from your browser (for computers with no terminal)</td></tr>
+<tr><td><code class="i">public/menu.php</code>, <code class="i">drink.php</code>, <code class="i">signin.php</code>, <code class="i">partials/</code></td><td>Your café pages from Wk18</td></tr></table>
+<p>Now open <code class="i">/db-view.php</code>. It should say there is no database file yet. That is right: you build one in step 2.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your café menu page loads, and db-view.php tells you there is no database yet.</span></label></div>
+<div class="note"><b>Missed Wk18, or the café is not finished?</b> Your teacher will give you the Wk19 café starter. It has everything above and a finished café. Start at step 1 there.</div></section><section class="step" id="s1"><h2><span class="num">1</span>PHP in a page</h2><span class="time">8 min</span>
+<p>So far your pages have been HTML. PHP lets a page <b>make its own HTML</b> with code. PHP runs on the <b>server</b>, so the browser only ever receives the finished HTML.</p>
+<p>Your menu has three cards that are almost the same. Instead of copying one card three times, you will write the card <b>once</b> and let PHP repeat it for a list of drinks.</p>
+<ol class="tight">
+<li>In <code class="i">public/menu.php</code>, add this block <b>between</b> the header include and your container:</li></ol>
+<span class="file">public/menu.php (new block, under the header include)</span><pre>&lt;?php
+$drinks = [
+    [&#x27;name&#x27; =&gt; &#x27;Flat white&#x27;,  &#x27;description&#x27; =&gt; &#x27;Double shot, silky milk.&#x27;,        &#x27;price&#x27; =&gt; 3.20],
+    [&#x27;name&#x27; =&gt; &#x27;Mocha&#x27;,       &#x27;description&#x27; =&gt; &#x27;Espresso with chocolate.&#x27;,        &#x27;price&#x27; =&gt; 3.80],
+    [&#x27;name&#x27; =&gt; &#x27;Chai latte&#x27;,  &#x27;description&#x27; =&gt; &#x27;Spiced tea with steamed milk.&#x27;,   &#x27;price&#x27; =&gt; 3.50],
+];
+?&gt;</pre>
+<ol class="tight" start="2"><li>Delete the <b>three</b> <code class="i">col-md-4</code> card blocks inside your <code class="i">row</code>. In their place, type <b>one</b> card inside a loop:</li></ol>
+<span class="file">public/menu.php (inside the row)</span><pre>    &lt;?php foreach ($drinks as $drink): ?&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+          &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;?php endforeach; ?&gt;</pre>
+<table><tr><th>Piece</th><th>What it does</th></tr>
+<tr><td><code class="i">$drinks = [ ... ];</code></td><td>A list (an <b>array</b>) of drinks. Each drink is a mini-list with a name, a description and a price.</td></tr>
+<tr><td><code class="i">foreach ($drinks as $drink)</code></td><td>Repeat the HTML below it once for each drink. In each repeat, <code class="i">$drink</code> is the current drink.</td></tr>
+<tr><td><code class="i">&lt;?= ... ?&gt;</code></td><td>Print a value into the page.</td></tr>
+<tr><td><code class="i">htmlspecialchars(...)</code></td><td>Makes sure text from your data can never be treated as HTML. Use it whenever you print data.</td></tr>
+<tr><td><code class="i">number_format($drink[&#x27;price&#x27;], 2)</code></td><td>Shows the price with two decimal places, like 3.20.</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>The same three cards as before. Right-click the page and choose <b>View page source</b>: you will see HTML only, and no PHP. The server already ran it.</span></label></div>
+<div class="turn"><h3>Your turn: a fourth drink</h3><p>Add a fourth drink to the <code class="i">$drinks</code> list: <b>Espresso</b>, with your own description and price. Save and refresh.</p><details><summary>Hint 1</summary><div>A new drink is a new line in the list, like the other three.</div></details><details><summary>Hint 2</summary><div>Copy one line, change the text, and keep the comma at the end.</div></details><details><summary>Hint 3</summary><div><code class="i">[&#x27;name&#x27; =&gt; &#x27;Espresso&#x27;, &#x27;description&#x27; =&gt; &#x27;Strong and short.&#x27;, &#x27;price&#x27; =&gt; 2.20],</code></div></details></div>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;?php
+$drinks = [
+    [&#x27;name&#x27; =&gt; &#x27;Flat white&#x27;,  &#x27;description&#x27; =&gt; &#x27;Double shot, silky milk.&#x27;,        &#x27;price&#x27; =&gt; 3.20],
+    [&#x27;name&#x27; =&gt; &#x27;Mocha&#x27;,       &#x27;description&#x27; =&gt; &#x27;Espresso with chocolate.&#x27;,        &#x27;price&#x27; =&gt; 3.80],
+    [&#x27;name&#x27; =&gt; &#x27;Chai latte&#x27;,  &#x27;description&#x27; =&gt; &#x27;Spiced tea with steamed milk.&#x27;,   &#x27;price&#x27; =&gt; 3.50],
+];
+?&gt;
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;?php foreach ($drinks as $drink): ?&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+          &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;?php endforeach; ?&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre><small>Indentation does not matter to the browser or to PHP, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>I can see the PHP code on the page</summary><div>You opened the file instead of the server address. Use the address from the Ports tab.</div></details><details class="det2"><summary>Blank page</summary><div>A mistake in the PHP. Look at the terminal where the server is running: it prints the error and the line number.</div></details><details class="det2"><summary>Parse error, unexpected ...</summary><div>Check every line of the array ends with a comma, and every ( and [ has a matching ) and ].</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/php/php_arrays_associative.asp" target="_blank" rel="noopener">W3Schools: PHP associative arrays</a><a class="doc" href="https://www.w3schools.com/php/php_looping_foreach.asp" target="_blank" rel="noopener">W3Schools: PHP foreach loop</a><a class="doc" href="https://www.php.net/manual/en/control-structures.foreach.php" target="_blank" rel="noopener">PHP manual: foreach</a><a class="doc" href="https://www.php.net/manual/en/function.htmlspecialchars.php" target="_blank" rel="noopener">PHP manual: htmlspecialchars</a></div></section><div class="stop" id="stop1"><h2>STOP 1: eyes up</h2><p><b>What PHP does, and loops</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>PHP runs on the server: the browser only gets HTML (view the page source to prove it)</li><li>One card written once, repeated for every drink in a list</li><li>Question: which part of this page will come from a database next?</li></ul></div><section class="step" id="s2"><h2><span class="num">2</span>Build a database from a script</h2><span class="time">14 min</span>
+<p>A database lives in a <b>file</b>: <code class="i">database/app.sqlite</code>. You will not make that file by hand. You write two small files and run them, and they build the database for you:</p>
+<table><tr><th>File</th><th>What it holds</th></tr>
+<tr><td><code class="i">database/schema.sql</code></td><td>The <b>structure</b>: the table and its columns (you did this kind of planning in your data structure table)</td></tr>
+<tr><td><code class="i">database/seed.php</code></td><td>The <b>data</b>: it runs the schema, then loads the rows</td></tr></table>
+<p>Because a script builds the database, you can rebuild it at any time, and so can anyone who has your project.</p>
+<p><b>Look first, do not change.</b> Open <code class="i">src/db.php</code>. It has one function, <code class="i">getDb()</code>. Every page you write will call it to get a database connection. The path is built from where the file lives, so it works on any computer.</p>
+<ol class="tight"><li>Make <code class="i">database/schema.sql</code> and type this:</li></ol>
+<span class="file">database/schema.sql</span><pre>-- schema.sql: the structure of the database. Running it twice is safe,
+-- because it removes the old table first.
+DROP TABLE IF EXISTS drinks;
+
+CREATE TABLE drinks (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name        TEXT    NOT NULL,
+    description TEXT,
+    price       REAL    NOT NULL,
+    stock       INTEGER NOT NULL DEFAULT 0
+);</pre>
+<ol class="tight" start="2"><li>Make <code class="i">database/seed.php</code> and type this:</li></ol>
+<span class="file">database/seed.php</span><pre>&lt;?php
+// seed.php: builds the database from schema.sql, then loads the drinks.
+// Run it again at any time to put the database back how it started.
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+
+$db = getDb();
+$db-&gt;exec(file_get_contents(__DIR__ . &#x27;/schema.sql&#x27;));
+
+$insert = $db-&gt;prepare(&#x27;INSERT INTO drinks (name, description, price, stock) VALUES (?, ?, ?, ?)&#x27;);
+
+$drinks = [
+    [&#x27;Flat white&#x27;,     &#x27;Double shot, silky milk.&#x27;,        3.20, 12],
+    [&#x27;Mocha&#x27;,          &#x27;Espresso with chocolate.&#x27;,        3.80,  8],
+    [&#x27;Chai latte&#x27;,     &#x27;Spiced tea with steamed milk.&#x27;,   3.50,  6],
+    [&#x27;Espresso&#x27;,       &#x27;Strong and short.&#x27;,               2.20, 20],
+    [&#x27;Cappuccino&#x27;,     &#x27;Equal parts espresso, milk and foam.&#x27;, 3.40, 9],
+    [&#x27;Hot chocolate&#x27;,  &#x27;Rich chocolate with whipped cream.&#x27;,   3.00, 0],
+    [&#x27;Green tea&#x27;,      &#x27;Light and fresh.&#x27;,                2.10, 30],
+    [&#x27;Iced caramel oat latte with an extra shot and vanilla&#x27;, &#x27;A long name on purpose: does it fit your card?&#x27;, 4.90, 3],
+];
+
+foreach ($drinks as $d) {
+    $insert-&gt;execute($d);
+}
+
+echo &#x27;Loaded &#x27; . count($drinks) . &quot; drinks.\n&quot;;</pre>
+<table><tr><th>Line</th><th>What it does</th></tr>
+<tr><td><code class="i">DROP TABLE IF EXISTS drinks;</code></td><td>Removes the old table, so running the script again starts clean.</td></tr>
+<tr><td><code class="i">INTEGER PRIMARY KEY AUTOINCREMENT</code></td><td>A number the database gives each row, 1, 2, 3 and so on. It never repeats.</td></tr>
+<tr><td><code class="i">NOT NULL</code></td><td>This column must always have a value.</td></tr>
+<tr><td><code class="i">REAL</code>, <code class="i">TEXT</code>, <code class="i">INTEGER</code></td><td>The data types SQLite uses: a decimal number, text, a whole number.</td></tr>
+<tr><td><code class="i">$db-&gt;prepare(...)</code></td><td>Gets one INSERT ready, with a <b>?</b> for each value to come.</td></tr>
+<tr><td><code class="i">$insert-&gt;execute($d)</code></td><td>Runs it once for each drink, putting that drink's values in the ?s.</td></tr></table>
+<p><b>Run it.</b> Pick the way that works for you:</p>
+<ul class="tight">
+<li><b>Codespaces or your own computer:</b> in the terminal type <code class="i">php database/seed.php</code></li>
+<li><b>A computer with no terminal:</b> open <code class="i">/setup.php</code> in the browser. (If <code class="i">seed.bat</code> works on your computer you can double-click that instead.)</li></ul>
+<p>Then open <code class="i">/db-view.php</code> and click the <code class="i">drinks</code> table.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>The viewer shows the drinks table with 8 rows. One drink, Hot chocolate, has stock 0. One has a very long name.</span></label></div>
+<div class="turn"><h3>Your turn: add a drink and rebuild</h3><p>Add one more drink to the list in <code class="i">seed.php</code>, then run the script again. How many rows does the viewer show now?</p><details><summary>Hint 1</summary><div>Add a line to the list, like the others. Keep the comma.</div></details><details><summary>Hint 2</summary><div>Run the same way you ran it before.</div></details><details><summary>Hint 3</summary><div>You should see 9 rows, not 17. Why? (Look at the first line of schema.sql.)</div></details></div>
+<details class="det2"><summary>Could not find driver</summary><div>pdo_sqlite is not switched on in this PHP. Open /check.php and tell your teacher.</div></details><details class="det2"><summary>unable to open database file</summary><div>The database folder is missing, or the file path is wrong. Check that the folder is called database and sits next to public and src.</div></details><details class="det2"><summary>Failed opening required .../src/db.php</summary><div>Check the path in the require line: it goes up one folder (..) from database to the project folder, then into src.</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/sql/sql_create_table.asp" target="_blank" rel="noopener">W3Schools: SQL CREATE TABLE</a><a class="doc" href="https://www.sqlite.org/datatype3.html" target="_blank" rel="noopener">SQLite: datatypes</a></div></section><div class="stop" id="stop2"><h2>STOP 2: eyes up</h2><p><b>Schema and seed</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>Schema is the structure and seed is the data: two jobs, two files</li><li>The database file is built by a script, so it can be rebuilt at any time</li><li>Question: if I delete the database file, how do I get it back?</li></ul></div><section class="step" id="s3"><h2><span class="num">3</span>Read the rows onto your menu page</h2><span class="time">8 min</span>
+<p>Now the menu reads from the database instead of the list in the page. Replace the array block at the top of <code class="i">menu.php</code> with this:</p>
+<span class="file">public/menu.php (replaces the array block)</span><pre>&lt;?php
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+$db = getDb();
+$drinks = $db-&gt;query(&#x27;SELECT * FROM drinks ORDER BY name&#x27;)-&gt;fetchAll();
+?&gt;</pre>
+<table><tr><th>Line</th><th>What it does</th></tr>
+<tr><td><code class="i">require __DIR__ . &#x27;/../src/db.php&#x27;;</code></td><td>Brings in your connection function.</td></tr>
+<tr><td><code class="i">$db = getDb();</code></td><td>Opens the database.</td></tr>
+<tr><td><code class="i">SELECT * FROM drinks ORDER BY name</code></td><td>Asks for every column of every row of <code class="i">drinks</code>, in name order.</td></tr>
+<tr><td><code class="i">-&gt;fetchAll()</code></td><td>Hands PHP the rows as a list. It looks just like your old array, so the loop does not change.</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>A card for all 8 drinks in alphabetical order (Cappuccino first, then Chai latte, and so on). Same loop as before, but the data now comes from the database.</span></label></div>
+<div class="turn"><h3>Your turn: change the order</h3><p>Show the drinks in <b>price order, cheapest first</b>, instead of name order.</p><details><summary>Hint 1</summary><div>Only the SQL changes. The loop does not.</div></details><details><summary>Hint 2</summary><div>You change what comes after ORDER BY.</div></details><details><summary>Hint 3</summary><div><code class="i">ORDER BY price</code></div></details></div>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;?php
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+$db = getDb();
+$drinks = $db-&gt;query(&#x27;SELECT * FROM drinks ORDER BY name&#x27;)-&gt;fetchAll();
+?&gt;
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;?php foreach ($drinks as $drink): ?&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+          &lt;a href=&quot;drink.php&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;?php endforeach; ?&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre><small>Indentation does not matter to the browser or to PHP, but it makes your code easier to read.</small></div></details>
+<details class="det2"><summary>no such table: drinks</summary><div>The database does not have the table yet. Run seed.php again (step 2).</div></details><details class="det2"><summary>Call to undefined function getDb()</summary><div>The require line is missing or has the wrong path.</div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/sql/sql_select.asp" target="_blank" rel="noopener">W3Schools: SQL SELECT</a></div></section><section class="step" id="s4"><h2><span class="num">4</span>Change the data and watch the page</h2><span class="time">6 min</span>
+<p>Your page now shows what is <b>in the database</b>. Prove it.</p>
+<ol class="tight">
+<li>Open <code class="i">/db-edit.php</code> and click the <code class="i">drinks</code> table.</li>
+<li>Click <b>Edit</b> on Flat white. Change the price to <code class="i">9.99</code>. Save.</li>
+<li>Click <b>Edit</b> on Mocha. Set the stock to <code class="i">0</code>. Save.</li>
+<li>Refresh your menu page.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Flat white costs 9.99 on the menu. You did not touch menu.php: the page read the new value from the database.</span></label></div>
+<p>Now put the data back. Run <code class="i">seed.php</code> again (or open <code class="i">/setup.php</code>), and refresh the menu.</p>
+<div class="note"><b>Remember:</b> the editor changes the database file only. <code class="i">seed.php</code> is your <b>source of truth</b>: running it rebuilds the database and your hand edits are lost. The editor is a helper for trying things out and making edge cases. It is deleted before hand-in.</div>
+<div class="note"><b>Try to break a rule.</b> In the editor, add a drink with the <b>name left blank</b>. What message do you get, and which line of <code class="i">schema.sql</code> caused it?</div>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>You saw the price change on the menu, then restored it by running seed.php.</span></label></div></section><section class="step" id="s5"><h2><span class="num">5</span>A detail page from the address</h2><span class="time">10 min</span><span class="extra">Higher tier: core. Smaller tier: extra</span>
+<p>A menu card needs a <b>View</b> button that opens one drink. The address will say which drink: <code class="i">drink.php?id=2</code>. PHP can read that <code class="i">2</code>.</p>
+<ol class="tight">
+<li>In <code class="i">menu.php</code>, change the View link inside the loop to carry the drink's id:</li></ol>
+<span class="file">public/menu.php (the View link)</span><pre>          &lt;a href=&quot;drink.php?id=&lt;?= (int) $drink[&#x27;id&#x27;] ?&gt;&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;</pre>
+<ol class="tight" start="2"><li>Replace the whole of <code class="i">public/drink.php</code> with this:</li></ol>
+<span class="file">public/drink.php</span><pre>&lt;?php
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+$db = getDb();
+
+$id = (int) ($_GET[&#x27;id&#x27;] ?? 0);
+$stmt = $db-&gt;prepare(&#x27;SELECT * FROM drinks WHERE id = ?&#x27;);
+$stmt-&gt;execute([$id]);
+$drink = $stmt-&gt;fetch();
+?&gt;
+&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;?php if ($drink): ?&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;div class=&quot;bg-secondary-subtle text-center py-5&quot;&gt;Picture goes here&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;h1&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h1&gt;
+      &lt;p&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+      &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+      &lt;a href=&quot;menu.php&quot; class=&quot;btn btn-secondary&quot;&gt;Back to menu&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;?php else: ?&gt;
+  &lt;div class=&quot;alert alert-warning&quot;&gt;Sorry, we could not find that drink.&lt;/div&gt;
+  &lt;a href=&quot;menu.php&quot; class=&quot;btn btn-secondary&quot;&gt;Back to menu&lt;/a&gt;
+  &lt;?php endif; ?&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre>
+<table><tr><th>Line</th><th>What it does</th></tr>
+<tr><td><code class="i">$_GET[&#x27;id&#x27;]</code></td><td>The <code class="i">2</code> from <code class="i">?id=2</code> in the address.</td></tr>
+<tr><td><code class="i">(int) ...</code></td><td>Turns it into a whole number. If someone types rubbish, it becomes 0.</td></tr>
+<tr><td><code class="i">prepare(&#x27;... WHERE id = ?&#x27;)</code></td><td>A <b>placeholder</b>. The ? is filled in separately, so the value can never be mixed into the SQL.</td></tr>
+<tr><td><code class="i">-&gt;fetch()</code></td><td>One row, or nothing if there is no such drink.</td></tr>
+<tr><td><code class="i">if ($drink) ... else ...</code></td><td>Show the drink, or a friendly message.</td></tr></table>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Click View on any card and you land on that drink. Change the number in the address to 3, then to 999. For 999 you see a polite message, not an error.</span></label></div>
+<div class="turn"><h3>Your turn: a bad address</h3><p>Type <code class="i">drink.php?id=abc</code> into the address, then <code class="i">drink.php</code>. What happens each time? Why does neither crash?</p><details><summary>Hint 1</summary><div>Look at the line with (int).</div></details><details><summary>Hint 2</summary><div>Both become 0, and there is no drink 0.</div></details></div>
+<details class="det2"><summary>Lost? Show the whole drink.php at this point</summary><div><pre>&lt;?php
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+$db = getDb();
+
+$id = (int) ($_GET[&#x27;id&#x27;] ?? 0);
+$stmt = $db-&gt;prepare(&#x27;SELECT * FROM drinks WHERE id = ?&#x27;);
+$stmt-&gt;execute([$id]);
+$drink = $stmt-&gt;fetch();
+?&gt;
+&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;?php if ($drink): ?&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;div class=&quot;bg-secondary-subtle text-center py-5&quot;&gt;Picture goes here&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;col-md-6&quot;&gt;
+      &lt;h1&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h1&gt;
+      &lt;p&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+      &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+      &lt;a href=&quot;menu.php&quot; class=&quot;btn btn-secondary&quot;&gt;Back to menu&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;?php else: ?&gt;
+  &lt;div class=&quot;alert alert-warning&quot;&gt;Sorry, we could not find that drink.&lt;/div&gt;
+  &lt;a href=&quot;menu.php&quot; class=&quot;btn btn-secondary&quot;&gt;Back to menu&lt;/a&gt;
+  &lt;?php endif; ?&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre><small>Indentation does not matter to the browser or to PHP, but it makes your code easier to read.</small></div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.php.net/manual/en/pdo.prepare.php" target="_blank" rel="noopener">PHP manual: PDO::prepare</a><a class="doc" href="https://getbootstrap.com/docs/5.3/components/alerts/" target="_blank" rel="noopener">Bootstrap: Alerts</a></div></section><div class="stop" id="stop3"><h2>STOP 3: eyes up</h2><p><b>Prepared statements</b></p><p>Finish the line you are typing, then look at the screen. Your teacher will explain. Carry on when they say.</p><ul><li>Why the id goes in a ? placeholder and not straight into the SQL</li><li>What would happen if it did (shown on the board, never in your project)</li><li>Why (int) and the if/else mean a bad address cannot break the page</li></ul></div><section class="step" id="s6"><h2><span class="num">6</span>Show the edge cases</h2><span class="time">4 min</span><span class="extra">Extra: do this if you have time</span>
+<p>Your data has two awkward drinks on purpose: one with <b>zero stock</b> and one with a <b>very long name</b>. A good prototype handles them.</p>
+<ol class="tight">
+<li>In the loop in <code class="i">menu.php</code>, add this just above the View link, so a drink with no stock shows a label:</li></ol>
+<span class="file">public/menu.php (inside the card, above the View link)</span><pre>          &lt;?php if ($drink[&#x27;stock&#x27;] == 0): ?&gt;
+          &lt;span class=&quot;badge text-bg-secondary mb-2&quot;&gt;Sold out&lt;/span&gt;
+          &lt;?php endif; ?&gt;</pre>
+<ol class="tight" start="2"><li>Do the same in <code class="i">drink.php</code>, under the price:</li></ol>
+<span class="file">public/drink.php (under the price)</span><pre>      &lt;?php if ($drink[&#x27;stock&#x27;] == 0): ?&gt;
+      &lt;span class=&quot;badge text-bg-secondary mb-2&quot;&gt;Sold out&lt;/span&gt;
+      &lt;?php endif; ?&gt;</pre>
+<p>Then look at the long-named drink on your menu. Does it fit? Narrow your browser to phone width and check again.</p>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Hot chocolate shows a Sold out label on the menu and on its own page. The long name wraps inside its card without breaking the layout.</span></label></div>
+<details class="det2"><summary>Lost? Show the whole menu.php at this point</summary><div><pre>&lt;?php include &#x27;partials/header.php&#x27;; ?&gt;
+
+&lt;?php
+require __DIR__ . &#x27;/../src/db.php&#x27;;
+$db = getDb();
+$drinks = $db-&gt;query(&#x27;SELECT * FROM drinks ORDER BY name&#x27;)-&gt;fetchAll();
+?&gt;
+&lt;div class=&quot;container my-4&quot;&gt;
+  &lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;
+  &lt;p&gt;Fresh coffee and tea, made to order.&lt;/p&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;?php foreach ($drinks as $drink): ?&gt;
+    &lt;div class=&quot;col-md-4 mb-3&quot;&gt;
+      &lt;div class=&quot;card&quot;&gt;
+        &lt;div class=&quot;card-body&quot;&gt;
+          &lt;h5 class=&quot;card-title&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;name&#x27;]) ?&gt;&lt;/h5&gt;
+          &lt;p class=&quot;card-text&quot;&gt;&lt;?= htmlspecialchars($drink[&#x27;description&#x27;]) ?&gt;&lt;/p&gt;
+          &lt;p class=&quot;fw-bold&quot;&gt;&amp;pound;&lt;?= number_format($drink[&#x27;price&#x27;], 2) ?&gt;&lt;/p&gt;
+          &lt;?php if ($drink[&#x27;stock&#x27;] == 0): ?&gt;
+          &lt;span class=&quot;badge text-bg-secondary mb-2&quot;&gt;Sold out&lt;/span&gt;
+          &lt;?php endif; ?&gt;
+          &lt;a href=&quot;drink.php?id=&lt;?= (int) $drink[&#x27;id&#x27;] ?&gt;&quot; class=&quot;btn btn-primary&quot;&gt;View&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;?php endforeach; ?&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;?php include &#x27;partials/footer.php&#x27;; ?&gt;</pre><small>Indentation does not matter to the browser or to PHP, but it makes your code easier to read.</small></div></details>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://getbootstrap.com/docs/5.3/components/badge/" target="_blank" rel="noopener">Bootstrap: Badges</a></div></section><section class="step" id="s7"><h2><span class="num">7</span>Evidence: the three data states</h2><span class="time">8 min</span>
+<p>For your own prototype, every working screen needs <b>three data states</b>. Practise them here. Nothing from the café is handed in.</p>
+<table><tr><th>Data state</th><th>On the café</th></tr>
+<tr><td>Typical</td><td>The menu with all the drinks, or a normal drink page</td></tr>
+<tr><td>Edge case</td><td>The Sold out drink, or the very long name</td></tr>
+<tr><td>Empty or failed</td><td><code class="i">drink.php?id=999</code> showing the "could not find" message</td></tr></table>
+<ol class="tight">
+<li>Take <b>one screenshot for each state</b>, plus one of <code class="i">/db-view.php</code> showing the drinks table. (On Windows, press <b>Win + Shift + S</b>.)</li>
+<li>Save them in <code class="i">evidence/screenshots/</code> with the date in the name, for example <code class="i">2026-12-07_menu_typical.png</code>.</li>
+<li>Add a row for each in <code class="i">evidence/evidence-log.md</code>. Write a caption that says what it proves: <i>"This screenshot proves that a drink with zero stock is shown as Sold out, because it shows Hot chocolate with a Sold out label."</i></li>
+<li><b>Commit</b> with a message that says what you did, for example <i>"Menu and drink page now read from the database, with sold-out handling"</i>.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Four dated screenshots, four log rows with captions, and a commit.</span></label></div></section><section class="step" id="s8"><h2><span class="num">8</span>Start your own database</h2><span class="time">8 min</span>
+<p>Time for <b>your own prototype</b>. Open your prototype repo in its own Codespace (not the café). Today you only do the <b>main table</b>. You finish the rest for homework.</p>
+<ol class="tight">
+<li>Open your <b>data structure tables</b> from your Design. Find the table that holds your main records (for example products, rooms or books).</li>
+<li>Open the <b>type mapping card</b> <span class="ph">[link]</span>. It shows what to write in SQLite for each type in your Design table.</li>
+<li>In your prototype's <code class="i">database/schema.sql</code>, write the <code class="i">CREATE TABLE</code> for that one table. Use the café's schema as a model, with your own table, fields and types. Remember <code class="i">DROP TABLE IF EXISTS</code> at the top.</li>
+<li>In <code class="i">database/seed.php</code>, use the café's seed as a model. Load <b>three</b> made-up records for now. Run it.</li>
+<li>Open <code class="i">/db-view.php</code> and check your table and rows.</li></ol>
+<div class="see"><b>You should now see:</b><label><input type="checkbox"><span>Your own main table appears in the viewer with three made-up rows, and the columns match your data structure table.</span></label></div>
+<div class="note"><b>Your code, your names.</b> Do not copy the café's table or column names. Your table comes from your Design.</div>
+<div class="links"><b>Look it up:</b><a class="doc" href="https://www.w3schools.com/sql/sql_create_table.asp" target="_blank" rel="noopener">W3Schools: SQL CREATE TABLE</a><a class="doc" href="https://www.sqlite.org/datatype3.html" target="_blank" rel="noopener">SQLite: datatypes</a></div></section>
+<section class="step" id="home"><h2>Now your own prototype (homework)</h2><span class="time">about 75 min</span>
+<p>Everything you did on the café, you now do for <b>your own system</b>, in your <b>prototype repo</b>. Use the Wk19 challenge card for the full list.</p>
+<table class="map"><tr><th>In the café</th><th>In your prototype</th></tr>
+<tr><td>schema.sql</td><td>Every table from your data structure tables, with keys and foreign keys</td></tr>
+<tr><td>seed.php</td><td>Builds the database, then loads your A4 data: the record counts and the named edge cases</td></tr>
+<tr><td>db-view.php and db-edit.php</td><td>Check your counts, and make edge cases by hand</td></tr>
+<tr><td>menu.php reading rows</td><td>Your home or list page reading from your database</td></tr>
+<tr><td>drink.php?id=</td><td>Your detail page for one record (core for the Higher tier)</td></tr>
+<tr><td>Sold out and "not found"</td><td>Your own edge cases and empty states</td></tr>
+<tr><td>Screenshots, log, commit</td><td>Dated evidence with the three data states</td></tr></table>
+<div class="note"><b>Missed Wk18, or your own pages are not built yet?</b> Finish <b>Build Guide 1</b> (at least your home or list page) first. Agree a date with your teacher: the start of Wk20.</div>
+<div class="note"><b>Your tables will not look like the café's.</b> Use your own names, fields and data.</div>
+</section><section class="step" id="help"><h2>Quick fixes</h2><details class="det2"><summary>A file from the Before you start list is missing</summary><div>Ask your teacher for the Wk19 helper files. You drag them into the Explorer panel: src/db.php into src, and db-view.php, db-edit.php and setup.php into public.</div></details><details class="det2"><summary>Could not find driver</summary><div>pdo_sqlite is not switched on in this PHP. Open /check.php and tell your teacher.</div></details><details class="det2"><summary>unable to open database file</summary><div>The database folder is missing, or the path is wrong. The folder is called database and sits next to public and src.</div></details><details class="det2"><summary>no such table</summary><div>seed.php has not been run, or it failed. Run it again and read any error it prints.</div></details><details class="det2"><summary>Running seed.php twice gave duplicate rows</summary><div>Check the first line of schema.sql is DROP TABLE IF EXISTS. It removes the old table before building a new one.</div></details><details class="det2"><summary>The page is blank</summary><div>A PHP mistake. Look in the terminal where the server runs: it prints the error and the line number.</div></details><details class="det2"><summary>I can see PHP code on the page</summary><div>You opened the file instead of the server address. Use the address from the Ports tab.</div></details><details class="det2"><summary>Changes don&#x27;t appear</summary><div>Save the file, then refresh with Ctrl+F5.</div></details><details class="det2"><summary>I am behind</summary><div>Finish steps 1 to 4 and the evidence step. Step 5 is core only for the Higher tier, and step 6 is extra. Finish the rest at home.</div></details><h3>Reference sites</h3><p>You can use reference sites, but you must be able to explain every line. If you copy a snippet, add a comment crediting where it came from.</p></section>
+<footer>Unit 5 NEA | Prototype | Café guide 2 (Wk19)</footer></main><script>
+(function(){
+ var boxes=[].slice.call(document.querySelectorAll('.step input[type=checkbox]'));
+ var key='cafeGuide2';var saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+ function upd(){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('count').textContent=n+' of '+boxes.length+' ticked';document.getElementById('fill').style.width=(100*n/boxes.length)+'%';}
+ boxes.forEach(function(b,i){if(saved[i])b.checked=true;b.addEventListener('change',function(){saved[i]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}upd();});});
+ upd();
+})();
+</script></body></html>
